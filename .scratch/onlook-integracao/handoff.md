@@ -1,6 +1,6 @@
 # Handoff — sessão de integração Onlook + OpenCode
 
-Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch `main`, limpo e igual a `origin/main` em `040ece7`. Worktree do Onlook limpo, no mesmo commit.
+Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch `main`, limpo e igual a `origin/main`. Último commit de código: `040ece7`. Worktree do Onlook limpo, no mesmo estado.
 
 Esta sessão entregou: exportador de Preset e Registry (F9), testes de motion e orçamento de performance (F11/F12), guarda de sincronização do worktree (F13) e o BeamSlider (F14), incluindo camada de texto transparente.
 
