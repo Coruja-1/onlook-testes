@@ -527,7 +527,7 @@ export function BeamSlider({
                     />
                   )}
                 </div>
-                <div className="beam-item-front absolute inset-0 z-10 overflow-hidden rounded-[inherit] border border-white/10 shadow-[0_18px_44px_-24px_rgb(0_0_0/0.9)]">
+                <div className="beam-item-front absolute inset-0 z-10 overflow-hidden rounded-[inherit] shadow-[0_18px_44px_-24px_rgb(0_0_0/0.9)]">
                   {entry.content}
                 </div>
               </div>
