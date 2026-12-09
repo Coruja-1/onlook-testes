@@ -31,13 +31,12 @@ export function GlassCard({
           className="glass-rim pointer-events-none absolute inset-0 rounded-[inherit]"
         />
       ) : null}
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br to-transparent mix-blend-soft-light",
-          tone === "dark" ? "from-white/10" : "from-white/40",
-        )}
-      />
+      {tone === "light" ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-white/40 to-transparent mix-blend-soft-light"
+        />
+      ) : null}
       {children}
     </div>
   );

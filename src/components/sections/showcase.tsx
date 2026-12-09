@@ -73,11 +73,11 @@ export function Showcase() {
           <div className="stage-noise aurea-stage relative isolate mt-6 flex items-center justify-center overflow-hidden rounded-2xl px-6 py-12 sm:px-10">
             <div
               aria-hidden
-              className="pointer-events-none absolute left-7 top-3.5 size-[190px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-warm)/0.42),hsl(var(--glow-warm)/0.08)_55%,transparent_72%)] blur-[1px]"
+              className="pointer-events-none absolute left-7 top-3.5 size-[190px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-warm)/0.5),hsl(var(--glow-warm)/0.1)_55%,transparent_72%)] blur-[1px]"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute bottom-2 right-6 size-[210px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-cool)/0.36),hsl(var(--glow-cool)/0.06)_58%,transparent_74%)] blur-[1px]"
+              className="pointer-events-none absolute bottom-2 right-6 size-[210px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-cool)/0.45),hsl(var(--glow-cool)/0.08)_58%,transparent_74%)] blur-[1px]"
             />
             <VirtualCard />
           </div>
