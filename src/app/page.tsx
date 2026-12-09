@@ -16,7 +16,7 @@ export default function Home() {
           <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
             glass
           </span>
-          <span className="rounded-full border px-3 py-1 text-xs font-medium">
+          <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
             design tokens
           </span>
           <span className="rounded-full border px-3 py-1 text-xs font-medium">
