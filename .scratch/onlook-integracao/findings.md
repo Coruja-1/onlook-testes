@@ -111,6 +111,27 @@ pnpm --dir "<worktree>" run dev -- --port 3000 --hostname 0.0.0.0
 
 Depois disso `server` volta a `live`, sem precisar mudar a URL do Frame. Consequência: depois de `pnpm install` no worktree, reiniciar o dev server antes de confiar no Frame.
 
+## F11: motion e pausa verificados fora do Frame
+
+`pnpm check:motion` (`scripts/check-motion.mjs`) sobe um Chromium headless via DevTools Protocol e prova o que o Frame não deixa emular:
+
+- `prefers-reduced-motion` desde o primeiro script: o shader fica `static`, sem animar.
+- Troca da media feature com a página viva: `running` vira `static`; voltar retoma `running`.
+- `content-visibility: auto`: shader em view `running`; fora de view `static`; ao voltar, `running` de novo.
+
+Detalhe do caminho: `Emulation.setEmulatedMedia` aplica depois do primeiro script do documento, então o load com reduced usa `Page.addScriptToEvaluateOnNewDocument` para trocar `matchMedia` antes do app rodar. Sem isso o teste dá falso negativo.
+
+## F12: orçamento de performance inicial
+
+Medido no browser embutido, viewport 1936x932, DPR 1, dev server, shader em `1024x420`:
+
+- Vidro em scroll: 134 frames em 2,2 s, 60 fps, nenhum frame acima de 50 ms. Com e sem `backdrop-filter`, o pacing fica igual (16,6 ms médio, 16,8 ms p95). No trace, `Commit` por volta de 0,25 ms/frame e `PrePaint` por volta de 0,15 ms/frame, sem long task real (o `EvaluateScript` de 54 ms era o próprio teste).
+- Shader rodando 5 s: 312 `requestAnimationFrame`, `FireAnimationFrame` 183,5 ms (0,59 ms/frame), `FunctionCall` 137,7 ms (0,44 ms/frame), `Commit` 88 ms, `PrePaint` 60 ms. Um frame de 58 ms na primeira compilação do shader.
+- Shader pausado 5 s: 1,7 ms de script, zero `requestAnimationFrame`.
+- INP: pausar movimento 32 ms; revelar número do cartão 32 ms. Nenhuma interação acima de 50 ms.
+
+Limite: o trace é do renderer; o custo de GPU do `backdrop-filter` não aparece nele. O pacing de 60 fps sem queda é a evidência disponível de que não há jank neste cenário. Orçamento inicial: interação abaixo de 50 ms e shader perto de 0,6 ms/frame de main thread; medir de novo ao somar vidro ou canvas.
+
 ## Pendente
 
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.

@@ -55,6 +55,8 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - F7: não existe painel de componentes. Componente entra no design pelo código da página.
 - F8: WebGL2 renderiza e é capturado. Dois defeitos clássicos: não chamar `loseContext()` em cleanup de React, e atribuir o uniform de resolução em todo mount.
 - F10: `pnpm install` no worktree derruba o dev server em execução; o Onlook não reinicia sozinho. Suba `pnpm dev` no worktree e o Frame reconecta.
+- F11: motion e pausa por `content-visibility` verificados fora do Frame com `pnpm check:motion`.
+- F12: orçamento inicial medido: 60 fps no scroll com vidro, shader ~0,6 ms/frame, INP 32 ms.
 
 ## Comandos úteis
 
@@ -63,6 +65,7 @@ pnpm build
 pnpm lint
 pnpm design:export
 pnpm design:check
+pnpm check:motion
 git push origin main
 git -C "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" rebase main
 pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile
@@ -72,8 +75,8 @@ pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-co
 ## Pendências
 
 1. Exportador: entregue. Preset e Registry gerados por `pnpm design:export`, com `pnpm design:check` para CI. Ver F9.
-2. Testar `prefers-reduced-motion` e a pausa por `content-visibility` com emulação fora do Frame. Não foi possível emular de dentro do Frame.
-3. Orçamento de performance: medir `backdrop-filter` e shader contra INP e pintura.
+2. Motion: `prefers-reduced-motion` e a pausa por `content-visibility` testados fora do Frame com `pnpm check:motion`. Ver F11.
+3. Performance: orçamento inicial medido e registrado. Repetir ao somar vidro ou canvas, e medir a GPU num perfil com tools de sistema. Ver F12.
 4. Antes de reescrever arquivo que o canvas possa ter editado, checar `git status` no worktree. Conflito de rebase nesse caso é comum; o commit do canvas costuma ficar obsoleto.
 
 ## Estado do design

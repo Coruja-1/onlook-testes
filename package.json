@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "design:export": "node scripts/export-design.mjs",
-    "design:check": "node scripts/export-design.mjs --check"
+    "design:check": "node scripts/export-design.mjs --check",
+    "check:motion": "node scripts/check-motion.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",
