@@ -22,7 +22,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <span className="chip-contrast inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide">
+          <span className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground">
             Design Source
           </span>
 

@@ -108,16 +108,4 @@
         hsl(var(--muted))
       );
   }
-
-  .chip-contrast {
-    --chip-bg: hsl(var(--primary));
-    background-color: var(--chip-bg);
-    color: #ffffff;
-  }
-
-  @supports (color: contrast-color(red)) {
-    .chip-contrast {
-      color: contrast-color(var(--chip-bg));
-    }
-  }
 }
