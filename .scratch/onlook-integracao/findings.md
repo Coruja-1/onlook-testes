@@ -111,6 +111,14 @@ pnpm --dir "<worktree>" run dev -- --port 3000 --hostname 0.0.0.0
 
 Depois disso `server` volta a `live`, sem precisar mudar a URL do Frame. Consequência: depois de `pnpm install` no worktree, reiniciar o dev server antes de confiar no Frame.
 
+Causa da recriação: o store global fica em `D:\.pnpm-store`, e o worktree fica em `C:`. Hard link entre discos não funciona, então o pnpm cai para `C:\.pnpm-store` e recria `node_modules` a cada install. Instalar com o store explícito evita a recriação:
+
+```bash
+pnpm --dir "<worktree>" install --frozen-lockfile --store-dir "C:\.pnpm-store\v11"
+```
+
+Com o store explícito, dois installs seguidos terminam em menos de 100 ms e o dev server continua vivo.
+
 ## F11: motion e pausa verificados fora do Frame
 
 `pnpm check:motion` (`scripts/check-motion.mjs`) sobe um Chromium headless via DevTools Protocol e prova o que o Frame não deixa emular:

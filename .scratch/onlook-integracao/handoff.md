@@ -68,7 +68,7 @@ pnpm design:check
 pnpm check:motion
 git push origin main
 git -C "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" rebase main
-pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile
+pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile --store-dir "C:\.pnpm-store\v11"
 pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" run dev -- --port 3000 --hostname 0.0.0.0
 ```
 

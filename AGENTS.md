@@ -39,7 +39,7 @@ Components arrive as a reference example, then become project code.
 ## Working with Onlook
 
 - The Onlook worktree is a copy. Publish source changes with `git push origin main`, then `git rebase main` inside the worktree.
-- After any commit that changes `package.json` or `pnpm-lock.yaml`, run `pnpm install --frozen-lockfile` in the worktree.
+- After any commit that changes `package.json` or `pnpm-lock.yaml`, run `pnpm install --frozen-lockfile` in the worktree. Pass `--store-dir "C:\.pnpm-store\v11"` there: the default store lives on `D:` and the worktree on `C:`, so without it the install recreates `node_modules` and breaks the running dev server.
 - Before rewriting a file the canvas may have edited, check the worktree for pending changes.
 - `design/` is generated. Change `globals.css` or `src/components/ui`, then run `pnpm design:export` and commit the artifacts. `pnpm design:check` fails when they are stale.
 - `pnpm check:motion` drives headless Chromium through the DevTools protocol to verify reduced motion and the `content-visibility` pause, which the Frame cannot emulate.
