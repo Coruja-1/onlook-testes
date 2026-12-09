@@ -62,6 +62,14 @@ Evidência: `pnpm add @radix-ui/react-slot` na source. O frame exibiu `Build Err
 
 Consequência: depois de qualquer commit que mude `package.json` ou `pnpm-lock.yaml`, rodar o install no worktree antes de confiar no canvas.
 
+## F7: não existe painel de componentes
+
+O Onlook 2.1.4 não tem lista de Componentes para inserir no canvas. Componentes entram no design pelo código da página que o Frame mostra, ou por artifacts.
+
+Evidência: verificação na UI, depois de criar `Button` e `GlassCard` em `src/components/ui`. Nenhum dos dois aparece como item inserível. O MCP também não expõe ferramenta de inserir componente; expõe `create_text`, `create_image`, `create_section` e `create_frame`.
+
+Consequência: o fluxo de reuso não é "arrastar componente do painel". É escrever a Seção no código, ou montar artifact. O papel do Onlook fica em ajustar o que já está na página.
+
 ## Pendente
 
 - Shader WebGL no canvas do Onlook. O guia `apply-webgl-shaders` da Modern Web Guidance está gated, porque `canvas-html` é feature volátil. Um shader via `<canvas>` com WebGL puro não depende disso.
