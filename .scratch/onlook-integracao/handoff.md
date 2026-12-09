@@ -36,8 +36,10 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - `src/components/ui/virtual-card.tsx`: cartão AUREA, tilt e brilho por ponteiro, revelação do número.
 - `src/components/ui/liquid-shader.tsx`: shader WebGL2, paleta lida dos tokens, pausa fora de tela, pausa manual.
 - `src/components/ui/glass-button.tsx`: pílula de vidro 3D, estados em `em`.
+- `src/components/ui/beam-slider.tsx`: slider com feixe, split de texto atrás e controles. `beam-particles.tsx` é a camada de partículas. Ver `.scratch/slide-card-beam.md`.
 - `src/components/ui/button.tsx`: botão base com variantes e `asChild`.
 - `src/components/sections/{hero,showcase,shader-stage}.tsx`: Seções da página.
+- `src/components/sections/beam-stage.tsx`: demonstração do BeamSlider.
 - `components_examples/<nome>/`: referências. O workflow está no `AGENTS.md`.
 - `design/`: artefatos exportados, gerados por `scripts/export-design.mjs`: `preset.json`, `tailwind-preset.cjs`, `registry.json`. Ver `design/README.md`.
 

@@ -1,3 +1,4 @@
+import { BeamStage } from "@/components/sections/beam-stage";
 import { Hero } from "@/components/sections/hero";
 import { ShaderStage } from "@/components/sections/shader-stage";
 import { Showcase } from "@/components/sections/showcase";
@@ -7,6 +8,7 @@ export default function Home() {
     <main className="flex flex-1 flex-col">
       <Hero />
       <Showcase />
+      <BeamStage />
       <ShaderStage />
     </main>
   );

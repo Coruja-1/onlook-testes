@@ -39,6 +39,24 @@
       "tailwind": "colors.background"
     },
     {
+      "name": "beam",
+      "cssVar": "--beam",
+      "group": "color",
+      "format": "hsl",
+      "light": "263 90% 74%",
+      "dark": "263 90% 74%",
+      "tailwind": null
+    },
+    {
+      "name": "beam-glow",
+      "cssVar": "--beam-glow",
+      "group": "color",
+      "format": "hsl",
+      "light": "263 100% 66%",
+      "dark": "263 100% 66%",
+      "tailwind": null
+    },
+    {
       "name": "border",
       "cssVar": "--border",
       "group": "color",

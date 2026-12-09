@@ -134,13 +134,23 @@ async function main() {
     await waitFor(
       () =>
         evaluate(
+          `location.search.includes("motion-check=${nonce}")`,
+        ).catch(() => false),
+      25000,
+      "the page",
+    );
+    // The shader sits low on the page and content-visibility may defer its
+    // layout; scrolling it into view makes the effect and its canvas run.
+    await evaluate(
+      `document.getElementById("shader")?.scrollIntoView({ block: "center" })`,
+    );
+    await waitFor(
+      () =>
+        evaluate(
           `(() => {
-            if (!location.search.includes("motion-check=${nonce}")) return false;
-            const canvas = document.querySelector("canvas");
+            const canvas = document.querySelector('canvas[data-shader-status]');
             if (!canvas || canvas.width < 2) return false;
-            return ${JSON.stringify(expected)}
-              ? canvas.dataset.shaderStatus === ${JSON.stringify(expected)}
-              : true;
+            return canvas.dataset.shaderStatus === ${JSON.stringify(expected)};
           })()`,
         ).catch(() => false),
       25000,
@@ -149,11 +159,11 @@ async function main() {
     await sleep(400);
     return evaluate(
       `(() => ({
-        status: document.querySelector("canvas")?.dataset.shaderStatus ?? null,
+        status: document.querySelector('canvas[data-shader-status]')?.dataset.shaderStatus ?? null,
         reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
         supportsContentVisibility: "contentVisibility" in document.documentElement.style,
-        contentVisibility: document.querySelector("canvas")?.parentElement
-          ? getComputedStyle(document.querySelector("canvas").parentElement).contentVisibility
+        contentVisibility: document.querySelector('canvas[data-shader-status]')?.parentElement
+          ? getComputedStyle(document.querySelector('canvas[data-shader-status]').parentElement).contentVisibility
           : null
       }))()`,
     );
@@ -191,12 +201,47 @@ async function main() {
     reduced.status === "static",
     reduced.status,
   );
+
+  const readBeam = () =>
+    evaluate(`(() => {
+      const region = document.querySelector('#beam [role="region"]');
+      if (!region) return null;
+      const track = region.querySelector(".will-change-transform");
+      return track ? track.style.transform : null;
+    })()`);
+
+  await evaluate(
+    `document.getElementById("beam")?.scrollIntoView({ block: "center" })`,
+  );
+  await sleep(500);
+  const beamReducedStart = await readBeam();
+  await sleep(700);
+  const beamReducedEnd = await readBeam();
+  check(
+    "beam slider frozen under reduced motion",
+    beamReducedStart !== null && beamReducedStart === beamReducedEnd,
+    { start: beamReducedStart, end: beamReducedEnd },
+  );
+
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier }, sessionId);
 
   // 2. Normal motion: the shader animates again.
   const normal = await load(2, "running");
   check("normal motion restored", normal.reduced === false, normal);
   check("shader running under normal motion", normal.status === "running", normal.status);
+
+  await evaluate(
+    `document.getElementById("beam")?.scrollIntoView({ block: "center" })`,
+  );
+  await sleep(500);
+  const beamNormalStart = await readBeam();
+  await sleep(700);
+  const beamNormalEnd = await readBeam();
+  check(
+    "beam slider moves under normal motion",
+    beamNormalStart !== null && beamNormalStart !== beamNormalEnd,
+    { start: beamNormalStart, end: beamNormalEnd },
+  );
 
   // 3. A live change of the media feature must stop the loop.
   await send(
@@ -211,7 +256,7 @@ async function main() {
         await evaluate(`(() => ({
           at: Math.round(performance.now()),
           matches: matchMedia("(prefers-reduced-motion: reduce)").matches,
-          status: document.querySelector("canvas").dataset.shaderStatus
+          status: document.querySelector('canvas[data-shader-status]').dataset.shaderStatus
         }))()`),
       );
       if (samples.at(-1).status === "static") break;
@@ -227,7 +272,7 @@ async function main() {
   await send("Emulation.setEmulatedMedia", { features: [] }, sessionId);
   await sleep(700);
   const switchedOff = await evaluate(
-    `document.querySelector("canvas").dataset.shaderStatus`,
+    `document.querySelector('canvas[data-shader-status]').dataset.shaderStatus`,
   );
   check("live change back resumes the shader", switchedOff === "running", switchedOff);
 
@@ -239,10 +284,10 @@ async function main() {
   );
 
   if (normal.supportsContentVisibility) {
-    await evaluate(`document.querySelector("canvas").parentElement.scrollIntoView({ block: "center" })`);
+    await evaluate(`document.querySelector('canvas[data-shader-status]').parentElement.scrollIntoView({ block: "center" })`);
     await sleep(700);
     const inView = await evaluate(`(() => {
-      const canvas = document.querySelector("canvas");
+      const canvas = document.querySelector('canvas[data-shader-status]');
       const rect = canvas.getBoundingClientRect();
       return {
         status: canvas.dataset.shaderStatus,
@@ -251,9 +296,17 @@ async function main() {
     })()`);
 
     await evaluate(`window.scrollTo(0, 0)`);
-    await sleep(900);
+    await waitFor(
+      () =>
+        evaluate(
+          `document.querySelector('canvas[data-shader-status]')?.dataset.shaderStatus === "static"`,
+        ).catch(() => false),
+      3000,
+      "the shader to be skipped",
+    ).catch(() => false);
+    await sleep(200);
     const away = await evaluate(`(() => {
-      const canvas = document.querySelector("canvas");
+      const canvas = document.querySelector('canvas[data-shader-status]');
       const rect = canvas.getBoundingClientRect();
       return {
         status: canvas.dataset.shaderStatus,
@@ -263,10 +316,10 @@ async function main() {
       };
     })()`);
 
-    await evaluate(`document.querySelector("canvas").parentElement.scrollIntoView({ block: "center" })`);
+    await evaluate(`document.querySelector('canvas[data-shader-status]').parentElement.scrollIntoView({ block: "center" })`);
     await sleep(900);
     const back = await evaluate(`(() => {
-      const canvas = document.querySelector("canvas");
+      const canvas = document.querySelector('canvas[data-shader-status]');
       const rect = canvas.getBoundingClientRect();
       return {
         status: canvas.dataset.shaderStatus,

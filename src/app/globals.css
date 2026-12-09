@@ -53,6 +53,8 @@
     --stage-foreground: 220 14% 96%;
     --glow-warm: 32 60% 67%;
     --glow-cool: 228 94% 67%;
+    --beam: 263 90% 74%;
+    --beam-glow: 263 100% 66%;
     --gold: 32 58% 76%;
     --shadow-glass-dark:
       0 28px 60px -16px rgb(0 0 0 / 0.72), 0 8px 24px -8px rgb(0 0 0 / 0.45),
@@ -398,6 +400,31 @@
     --gb-angle-sheen: -15deg;
   }
 
+  /* Beam split: the front card shows right of the beam, the layer behind
+     shows left of it. Utility cannot express one variable driving two
+     opposite insets, so this stays a class per ADR-0002. */
+  .beam-item-front {
+    clip-path: inset(0 0 0 var(--beam-split, 0%));
+  }
+
+  .beam-item-back {
+    clip-path: inset(0 calc(100% - var(--beam-split, 0%)) 0 0);
+  }
+
+  .beam-code-flicker {
+    animation: beam-code-flicker 4s steps(1) infinite;
+  }
+
+  [data-beam-paused="true"] .beam-code-flicker {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beam-code-flicker {
+      animation: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .glass-button {
       transition: box-shadow 200ms ease;
@@ -413,5 +440,22 @@
     .glass-button:active {
       transform: none;
     }
+  }
+}
+
+@keyframes beam-code-flicker {
+  0%,
+  14%,
+  17%,
+  48%,
+  51%,
+  100% {
+    opacity: 1;
+  }
+  15%,
+  16%,
+  49%,
+  50% {
+    opacity: 0.82;
   }
 }

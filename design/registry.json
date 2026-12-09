@@ -4,6 +4,135 @@
   "source": "src/components/ui",
   "components": [
     {
+      "name": "BeamParticles",
+      "file": "src/components/ui/beam-particles.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": "BeamParticlesProps",
+      "inherits": [],
+      "props": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "description": "Extra emission while the beam splits a card."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": "Stops the loop; one static frame stays on screen."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "budget",
+          "type": "number",
+          "optional": true,
+          "description": "Ambient particles at rest. The beam adds up to `activeBudget` on top."
+        }
+      ],
+      "defaults": {
+        "active": "false",
+        "paused": "false",
+        "budget": "AMBIENT_BUDGET"
+      },
+      "variantsFrom": []
+    },
+    {
+      "name": "BeamSlider",
+      "file": "src/components/ui/beam-slider.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": "BeamSliderProps",
+      "inherits": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "BeamSliderItem[]",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "itemWidth",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Auto speed in px/s. Drag inertia and friction act on top of it."
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "initialDirection",
+          "type": "1 | -1",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "controls",
+          "type": "boolean",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "onScanningChange",
+          "type": "((scanning: boolean) => void)",
+          "optional": true,
+          "description": "Called when the split state changes; useful for external effects."
+        }
+      ],
+      "defaults": {
+        "itemWidth": "320",
+        "itemHeight": "200",
+        "gap": "48",
+        "speed": "120",
+        "defaultPaused": "false",
+        "initialDirection": "-1",
+        "controls": "true",
+        "label": "\"Slides com efeito de feixe\""
+      },
+      "variantsFrom": []
+    },
+    {
       "name": "Button",
       "file": "src/components/ui/button.tsx",
       "kind": "function",
