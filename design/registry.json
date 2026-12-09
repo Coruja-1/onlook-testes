@@ -1,0 +1,172 @@
+{
+  "name": "onlook-testes",
+  "version": 1,
+  "source": "src/components/ui",
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/ui/button.tsx",
+      "kind": "function",
+      "client": false,
+      "description": null,
+      "typeText": "React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & { asChild?: boolean }",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "button"
+        }
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | \"ghost\" | \"glass\" | null",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": null
+        }
+      ],
+      "defaults": {
+        "asChild": "false"
+      },
+      "variantsFrom": [
+        "buttonVariants"
+      ],
+      "defaultVariants": {
+        "variant": "default",
+        "size": "default"
+      }
+    },
+    {
+      "name": "GlassButton",
+      "file": "src/components/ui/glass-button.tsx",
+      "kind": "function",
+      "client": false,
+      "description": null,
+      "typeText": "GlassButtonProps",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "button"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\"",
+          "optional": true,
+          "description": null
+        }
+      ],
+      "defaults": {
+        "size": "\"default\"",
+        "type": "\"button\""
+      },
+      "variantsFrom": []
+    },
+    {
+      "name": "GlassCard",
+      "file": "src/components/ui/glass-card.tsx",
+      "kind": "function",
+      "client": false,
+      "description": null,
+      "typeText": "GlassCardProps",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "div"
+        }
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"light\" | \"dark\"",
+          "optional": true,
+          "description": "Dark surface for the glass to refract against a dark stage."
+        },
+        {
+          "name": "rim",
+          "type": "boolean",
+          "optional": true,
+          "description": "Gradient rim ring around the card edge."
+        }
+      ],
+      "defaults": {
+        "tone": "\"light\"",
+        "rim": "true"
+      },
+      "variantsFrom": []
+    },
+    {
+      "name": "LiquidShader",
+      "file": "src/components/ui/liquid-shader.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": "{\n  className?: string;\n  children?: React.ReactNode;\n}",
+      "inherits": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": null
+        }
+      ],
+      "defaults": {},
+      "variantsFrom": []
+    },
+    {
+      "name": "VirtualCard",
+      "file": "src/components/ui/virtual-card.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": null,
+      "inherits": [],
+      "props": [],
+      "defaults": {},
+      "variantsFrom": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "buttonVariants",
+      "file": "src/components/ui/button.tsx",
+      "variants": {
+        "variant": [
+          "default",
+          "outline",
+          "ghost",
+          "glass"
+        ],
+        "size": [
+          "default",
+          "sm",
+          "lg",
+          "icon"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "default",
+        "size": "default"
+      }
+    }
+  ]
+}

@@ -39,6 +39,7 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - `src/components/ui/button.tsx`: botão base com variantes e `asChild`.
 - `src/components/sections/{hero,showcase,shader-stage}.tsx`: Seções da página.
 - `components_examples/<nome>/`: referências. O workflow está no `AGENTS.md`.
+- `design/`: artefatos exportados, gerados por `scripts/export-design.mjs`: `preset.json`, `tailwind-preset.cjs`, `registry.json`. Ver `design/README.md`.
 
 ## Decisões registradas
 
@@ -59,6 +60,8 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 ```bash
 pnpm build
 pnpm lint
+pnpm design:export
+pnpm design:check
 git push origin main
 git -C "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" rebase main
 pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile
@@ -66,7 +69,7 @@ pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-co
 
 ## Pendências
 
-1. Exportador: Preset de tokens gerado a partir das CSS variables, e Registry de componentes. Ainda não começou.
+1. Exportador: entregue. Preset e Registry gerados por `pnpm design:export`, com `pnpm design:check` para CI. Ver F9.
 2. Testar `prefers-reduced-motion` e a pausa por `content-visibility` com emulação fora do Frame. Não foi possível emular de dentro do Frame.
 3. Orçamento de performance: medir `backdrop-filter` e shader contra INP e pintura.
 4. Antes de reescrever arquivo que o canvas possa ter editado, checar `git status` no worktree. Conflito de rebase nesse caso é comum; o commit do canvas costuma ficar obsoleto.

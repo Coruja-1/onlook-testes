@@ -1,0 +1,321 @@
+{
+  "name": "onlook-testes",
+  "version": 1,
+  "source": "src/app/globals.css",
+  "selectors": {
+    "light": ":root",
+    "dark": ".dark"
+  },
+  "skipped": [
+    "in-oklab",
+    "in-oklch"
+  ],
+  "tokens": [
+    {
+      "name": "accent",
+      "cssVar": "--accent",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 96.1%",
+      "dark": "0 0% 14.9%",
+      "tailwind": "colors.accent"
+    },
+    {
+      "name": "accent-foreground",
+      "cssVar": "--accent-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 9%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.accent.foreground"
+    },
+    {
+      "name": "background",
+      "cssVar": "--background",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 100%",
+      "dark": "0 0% 3.9%",
+      "tailwind": "colors.background"
+    },
+    {
+      "name": "border",
+      "cssVar": "--border",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 89.8%",
+      "dark": "0 0% 14.9%",
+      "tailwind": "colors.border"
+    },
+    {
+      "name": "card",
+      "cssVar": "--card",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 100%",
+      "dark": "0 0% 3.9%",
+      "tailwind": "colors.card"
+    },
+    {
+      "name": "card-foreground",
+      "cssVar": "--card-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 3.9%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.card.foreground"
+    },
+    {
+      "name": "destructive",
+      "cssVar": "--destructive",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 84.2% 60.2%",
+      "dark": "0 62.8% 30.6%",
+      "tailwind": "colors.destructive"
+    },
+    {
+      "name": "destructive-foreground",
+      "cssVar": "--destructive-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 98%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.destructive.foreground"
+    },
+    {
+      "name": "foreground",
+      "cssVar": "--foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 3.9%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.foreground"
+    },
+    {
+      "name": "gb-sheen",
+      "cssVar": "--gb-sheen",
+      "group": "color",
+      "format": "rgb",
+      "light": "255 255 255 / 0.2",
+      "dark": "255 255 255 / 0.1",
+      "tailwind": null
+    },
+    {
+      "name": "gb-top",
+      "cssVar": "--gb-top",
+      "group": "color",
+      "format": "rgb",
+      "light": "255 255 255 / 0.78",
+      "dark": "255 255 255 / 0.16",
+      "tailwind": null
+    },
+    {
+      "name": "glass-bg",
+      "cssVar": "--glass-bg",
+      "group": "color",
+      "format": "rgb",
+      "light": "255 255 255 / 0.55",
+      "dark": "0 0 0 / 0.35",
+      "tailwind": null
+    },
+    {
+      "name": "glass-blur",
+      "cssVar": "--glass-blur",
+      "group": "effect",
+      "format": "other",
+      "light": "28px",
+      "dark": "28px",
+      "tailwind": "backdropBlur.glass"
+    },
+    {
+      "name": "glass-border",
+      "cssVar": "--glass-border",
+      "group": "color",
+      "format": "rgb",
+      "light": "255 255 255 / 0.4",
+      "dark": "255 255 255 / 0.15",
+      "tailwind": null
+    },
+    {
+      "name": "glass-saturate",
+      "cssVar": "--glass-saturate",
+      "group": "effect",
+      "format": "other",
+      "light": "140%",
+      "dark": "140%",
+      "tailwind": null
+    },
+    {
+      "name": "glow-cool",
+      "cssVar": "--glow-cool",
+      "group": "color",
+      "format": "hsl",
+      "light": "228 94% 67%",
+      "dark": "228 94% 67%",
+      "tailwind": "colors.glow.cool"
+    },
+    {
+      "name": "glow-warm",
+      "cssVar": "--glow-warm",
+      "group": "color",
+      "format": "hsl",
+      "light": "32 60% 67%",
+      "dark": "32 60% 67%",
+      "tailwind": "colors.glow.warm"
+    },
+    {
+      "name": "gold",
+      "cssVar": "--gold",
+      "group": "color",
+      "format": "hsl",
+      "light": "32 58% 76%",
+      "dark": "32 58% 76%",
+      "tailwind": "colors.gold"
+    },
+    {
+      "name": "input",
+      "cssVar": "--input",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 89.8%",
+      "dark": "0 0% 14.9%",
+      "tailwind": "colors.input"
+    },
+    {
+      "name": "muted",
+      "cssVar": "--muted",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 96.1%",
+      "dark": "0 0% 14.9%",
+      "tailwind": "colors.muted"
+    },
+    {
+      "name": "muted-foreground",
+      "cssVar": "--muted-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 45.1%",
+      "dark": "0 0% 63.9%",
+      "tailwind": "colors.muted.foreground"
+    },
+    {
+      "name": "popover",
+      "cssVar": "--popover",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 100%",
+      "dark": "0 0% 3.9%",
+      "tailwind": "colors.popover"
+    },
+    {
+      "name": "popover-foreground",
+      "cssVar": "--popover-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 3.9%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.popover.foreground"
+    },
+    {
+      "name": "primary",
+      "cssVar": "--primary",
+      "group": "color",
+      "format": "hsl",
+      "light": "221 83% 53%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.primary"
+    },
+    {
+      "name": "primary-foreground",
+      "cssVar": "--primary-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 98%",
+      "dark": "0 0% 9%",
+      "tailwind": "colors.primary.foreground"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "group": "radius",
+      "format": "length",
+      "light": "0.625rem",
+      "dark": "0.625rem",
+      "tailwind": "borderRadius.lg"
+    },
+    {
+      "name": "radius-card",
+      "cssVar": "--radius-card",
+      "group": "radius",
+      "format": "length",
+      "light": "1.375rem",
+      "dark": "1.375rem",
+      "tailwind": "borderRadius.card"
+    },
+    {
+      "name": "ring",
+      "cssVar": "--ring",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 3.9%",
+      "dark": "0 0% 83.1%",
+      "tailwind": "colors.ring"
+    },
+    {
+      "name": "secondary",
+      "cssVar": "--secondary",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 96.1%",
+      "dark": "0 0% 14.9%",
+      "tailwind": "colors.secondary"
+    },
+    {
+      "name": "secondary-foreground",
+      "cssVar": "--secondary-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "0 0% 9%",
+      "dark": "0 0% 98%",
+      "tailwind": "colors.secondary.foreground"
+    },
+    {
+      "name": "shadow-glass",
+      "cssVar": "--shadow-glass",
+      "group": "shadow",
+      "format": "shadow",
+      "light": "0 1px 1px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.1), 0 24px 64px -16px rgb(0 0 0 / 0.16)",
+      "dark": "0 1px 1px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.35), 0 24px 64px -16px rgb(0 0 0 / 0.5)",
+      "tailwind": "boxShadow.glass"
+    },
+    {
+      "name": "shadow-glass-dark",
+      "cssVar": "--shadow-glass-dark",
+      "group": "shadow",
+      "format": "shadow",
+      "light": "0 28px 60px -16px rgb(0 0 0 / 0.72), 0 8px 24px -8px rgb(0 0 0 / 0.45), inset 0 1px 0 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 0 rgb(255 255 255 / 0.05)",
+      "dark": "0 28px 60px -16px rgb(0 0 0 / 0.72), 0 8px 24px -8px rgb(0 0 0 / 0.45), inset 0 1px 0 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 0 rgb(255 255 255 / 0.05)",
+      "tailwind": "boxShadow.glass-dark"
+    },
+    {
+      "name": "stage",
+      "cssVar": "--stage",
+      "group": "color",
+      "format": "hsl",
+      "light": "240 10% 4%",
+      "dark": "240 10% 4%",
+      "tailwind": "colors.stage"
+    },
+    {
+      "name": "stage-foreground",
+      "cssVar": "--stage-foreground",
+      "group": "color",
+      "format": "hsl",
+      "light": "220 14% 96%",
+      "dark": "220 14% 96%",
+      "tailwind": "colors.stage.foreground"
+    }
+  ]
+}

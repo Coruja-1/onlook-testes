@@ -85,8 +85,21 @@ Pausa: o botão visível congela `u_time`, como manda a WCAG 2.2.2 para animaç�
 
 Não testado no Frame: a ramificação de `prefers-reduced-motion`, porque não consegui emular a media feature de dentro do frame, e a pausa por `content-visibility`.
 
+## F9: o exportador deriva Preset e Registry da própria fonte
+
+`pnpm design:export` lê `globals.css` e `src/components/ui` e grava `design/`:
+
+- `preset.json`: 34 tokens, 29 com caminho no Tailwind, 2 pulados por valor vazio (`--in-oklab`, `--in-oklch`).
+- `tailwind-preset.cjs`: `theme.extend` completo, consumível por outro projeto.
+- `registry.json`: 5 Componentes, 1 conjunto de variantes `cva`.
+
+Verificação no Frame: os 34 tokens do Preset conferem com `getComputedStyle` do `documentElement` nos temas claro e escuro. As únicas diferenças são de serialização do navegador (`0.2` vira `.2`, `rgb()` vira `hex` no box-shadow), não de valor.
+
+`pnpm design:check` compara fonte e artefatos e falha quando estão desatualizados.
+
+Consequência: o Preset pode ser publicado junto do projeto sem cópia manual. O Registry ainda não tem consumidor no Onlook 2.1.4, que não expõe painel de Componentes (F7); ele serve para artifact e para versões futuras.
+
 ## Pendente
 
-- Exportador: Preset de tokens e Registry de componentes.
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
 - Testar `prefers-reduced-motion` e a pausa por `content-visibility` com emulação fora do Frame.
