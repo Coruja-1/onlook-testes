@@ -150,6 +150,8 @@ Limite: o trace é do renderer; o custo de GPU do `backdrop-filter` não aparece
 
 O caminho do worktree vem de `ONLOOK_WORKTREE`; sem a variável, usa o caminho conhecido da máquina. O store explícito evita a recriação de `node_modules` do F10.
 
+Testado nos dois caminhos: `main` sujo aborta e lista os arquivos; os dois limpos publicam, rebaseiam e instalam em menos de 100 ms, e o dev server continua de pé.
+
 ## Pendente
 
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
