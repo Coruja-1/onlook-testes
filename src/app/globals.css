@@ -28,7 +28,20 @@
     --glass-bg: 255 255 255 / 0.55;
     --glass-border: 255 255 255 / 0.4;
     --glass-blur: 28px;
-    --shadow-glass: 0 8px 32px rgb(0 0 0 / 0.12);
+    --glass-saturate: 140%;
+    --shadow-glass:
+      0 1px 1px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.1),
+      0 24px 64px -16px rgb(0 0 0 / 0.16);
+
+    --in-oklab: ;
+    --in-oklch: ;
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+      --in-oklch: in oklch;
+    }
   }
 
   .dark {
@@ -54,7 +67,9 @@
 
     --glass-bg: 0 0 0 / 0.35;
     --glass-border: 255 255 255 / 0.15;
-    --shadow-glass: 0 8px 32px rgb(0 0 0 / 0.45);
+    --shadow-glass:
+      0 1px 1px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.35),
+      0 24px 64px -16px rgb(0 0 0 / 0.5);
   }
 
   * {
@@ -70,8 +85,39 @@
   .glass {
     background: rgb(var(--glass-bg));
     border: 1px solid rgb(var(--glass-border));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     box-shadow: var(--shadow-glass);
+  }
+
+  .hero-aurora {
+    background-image:
+      radial-gradient(
+        60% 60% at 20% 20% var(--in-oklab),
+        hsl(var(--primary) / 0.35),
+        transparent 60%
+      ),
+      radial-gradient(
+        50% 50% at 80% 70% var(--in-oklab),
+        hsl(var(--accent) / 0.75),
+        transparent 55%
+      ),
+      linear-gradient(
+        180deg var(--in-oklab),
+        hsl(var(--background)),
+        hsl(var(--muted))
+      );
+  }
+
+  .chip-contrast {
+    --chip-bg: hsl(var(--primary));
+    background-color: var(--chip-bg);
+    color: #ffffff;
+  }
+
+  @supports (color: contrast-color(red)) {
+    .chip-contrast {
+      color: contrast-color(var(--chip-bg));
+    }
   }
 }
