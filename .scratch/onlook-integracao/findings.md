@@ -70,8 +70,23 @@ Evidência: verificação na UI, depois de criar `Button` e `GlassCard` em `src/
 
 Consequência: o fluxo de reuso não é "arrastar componente do painel". É escrever a Seção no código, ou montar artifact. O papel do Onlook fica em ajustar o que já está na página.
 
+## F8: WebGL2 renderiza dentro do Frame
+
+O Frame do Onlook desenha canvas WebGL2 acelerado, e `capture_frame` captura o resultado. Um probe com canvas 2D vermelho e canvas WebGL verde apareceu na captura, e o shader do projeto apareceu vivo.
+
+Prova de estado: `u_resolution` em `[1024, 420]`, `gl.getError()` igual a `0`, contexto não perdido, e a captura mostrando o campo azul em fbm.
+
+Dois defeitos encontrados no caminho, ambos de remontagem:
+
+1. `WEBGL_lose_context().loseContext()` no cleanup matava o contexto no segundo mount, que é o que o StrictMode faz. Removido.
+2. O guard de resize pulava a atribuição de `u_resolution` quando o canvas já tinha o tamanho certo. No segundo mount o uniform ficava em `[0, 0]`, a divisão dava NaN e o shader pintava preto. Agora o uniform é atribuído em todo mount.
+
+Pausa: o botão visível congela `u_time`, como manda a WCAG 2.2.2 para animação automática com mais de cinco segundos.
+
+Não testado no Frame: a ramificação de `prefers-reduced-motion`, porque não consegui emular a media feature de dentro do frame, e a pausa por `content-visibility`.
+
 ## Pendente
 
-- Shader WebGL no canvas do Onlook. O guia `apply-webgl-shaders` da Modern Web Guidance está gated, porque `canvas-html` é feature volátil. Um shader via `<canvas>` com WebGL puro não depende disso.
 - Exportador: Preset de tokens e Registry de componentes.
-- Orçamento de `backdrop-filter`: medir impacto em INP e pintura quando houver várias camadas de vidro.
+- Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
+- Testar `prefers-reduced-motion` e a pausa por `content-visibility` com emulação fora do Frame.
