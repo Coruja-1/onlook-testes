@@ -60,6 +60,7 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - F11: motion e pausa por `content-visibility` verificados fora do Frame com `pnpm check:motion`.
 - F12: orçamento inicial medido: 60 fps no scroll com vidro, shader ~0,6 ms/frame, INP 32 ms.
 - F13: `pnpm worktree:sync` recusa worktree sujo e só então publica, rebaseia e instala.
+- F14: BeamSlider renderiza no Frame, `errorCount: 0`; split e partículas ativos. Motion coberto pelo `check:motion`.
 
 ## Comandos úteis
 
@@ -79,13 +80,15 @@ pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-co
 ## Pendências
 
 1. Exportador: entregue. Preset e Registry gerados por `pnpm design:export`, com `pnpm design:check` para CI. Ver F9.
-2. Motion: `prefers-reduced-motion` e a pausa por `content-visibility` testados fora do Frame com `pnpm check:motion`. Ver F11.
-3. Performance: orçamento inicial medido e registrado. Repetir ao somar vidro ou canvas, e medir a GPU num perfil com tools de sistema. Ver F12.
+2. Motion: `prefers-reduced-motion` e a pausa por `content-visibility` testados fora do Frame com `pnpm check:motion`, agora incluindo o BeamSlider. Ver F11.
+3. Performance: orçamento inicial medido e registrado. Repetir ao somar vidro ou canvas, e medir a GPU num perfil com tools de sistema. Ver F12 e o orçamento do BeamSlider em `.scratch/slide-card-beam.md`.
 4. Worktree: `pnpm worktree:sync` recusa canvas sujo e só então publica, rebaseia e instala. Ver F13.
+
+Sem pendência aberta. Próximo aprofundamento opcional: perfil de GPU do `backdrop-filter` e das partículas.
 
 ## Estado do design
 
-Página única com três Seções: Hero com tokens e vidro, Showcase com espécimes de `GlassCard`, cartão AUREA sobre stage escura e quatro `GlassButton`, e ShaderStage com o fundo WebGL2. Tudo verificado no Frame com `errorCount: 0`.
+Página única com quatro Seções: Hero com tokens e vidro, Showcase com espécimes de `GlassCard`, cartão AUREA sobre stage escura e quatro `GlassButton`, BeamStage com o `BeamSlider` (feixe, split de texto, partículas e controles) e ShaderStage com o fundo WebGL2. Tudo verificado no Frame com `errorCount: 0`.
 
 ## Regra de ouro
 

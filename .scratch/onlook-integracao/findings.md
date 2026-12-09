@@ -152,6 +152,14 @@ O caminho do worktree vem de `ONLOOK_WORKTREE`; sem a variável, usa o caminho c
 
 Testado nos dois caminhos: `main` sujo aborta e lista os arquivos; os dois limpos publicam, rebaseiam e instalam em menos de 100 ms, e o dev server continua de pé.
 
+## F14: o BeamSlider roda no Frame e no browser embutido
+
+O Componente novo entra no design pelo código da Seção (`beam-stage.tsx`), como manda o F7. No Frame do Onlook: `errorCount: 0`, região com `aria-label`, 5 grupos anunciados, split de 58% no card do meio e partículas em modo `active`.
+
+A janela do Onlook estava minimizada na hora da captura, então o Chromium não desenhou o Frame e o `capture_frame` fez um load novo da URL, sem o scroll atual. A verificação visual e a medição de 60 fps foram feitas no browser embutido apontando para o mesmo servidor do worktree.
+
+`pnpm check:motion` cobre o slider também: parado com reduced motion e em movimento sem ela.
+
 ## Pendente
 
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
