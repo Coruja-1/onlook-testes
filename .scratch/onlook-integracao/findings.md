@@ -160,7 +160,32 @@ A janela do Onlook estava minimizada na hora da captura, então o Chromium não 
 
 `pnpm check:motion` cobre o slider também: parado com reduced motion e em movimento sem ela.
 
+## F15: custo de GPU do vidro e das partículas
+
+`pnpm check:gpu` (`scripts/check-gpu.mjs`) mede o que o trace do renderer não vê. Ele sobe o Chromium headless com ANGLE/D3D11 e aborta se o renderer for SwiftShader, porque medição de software não descreve a placa. Confere o renderer com `WEBGL_debug_renderer_info`.
+
+Método: trace do processo GPU com as categorias `gpu`, `viz`, `cc` e `disabled-by-default-gpu.service`. O script soma os slices de topo da thread `CrGpuMain` e da `VizCompositorThread`, divide pelos frames apresentados (`SwapBuffers` no trace, não o contador de `requestAnimationFrame`) e lê 5 s × 3 repetições, mediana. Cada cenário é um load novo: o vidro desliga por regra CSS injetada e as partículas e o shader pelos botões reais de pausa. O script confere quantos elementos têm `backdrop-filter` aplicado, então nunca mede um cenário com a regra inativa.
+
+Placa: AMD Radeon RX 580 2048SP, ANGLE D3D11, 1936×932, ~56 fps em todos os cenários, sem frame perdido (`SwapBuffers` igual ao rAF). Tempo ocupado da thread GPU por frame:
+
+| Cenário | GPU ms/frame | GPU utilizada |
+| --- | --- | --- |
+| base, vidro desligado | 0,15 | 0,9% |
+| vidro, fundo estático | 0,15 | 0,9% |
+| vidro em scroll | 1,94 | 10,9% |
+| partículas | 2,03 | 11,3% |
+| shader | 1,05 | 5,9% |
+| tudo | 2,62 | 14,7% |
+
+O que os números dizem:
+
+- Com o fundo parado, o `backdrop-filter` custa zero: o Chrome guarda a textura desfocada e reusa. Subir o blur de 28 px para 120 px não muda o custo medido. O custo existe quando o fundo muda; no scroll ele vai a 1,94 ms/frame.
+- A partícula custa mais que o vidro em cena parada: 2,03 ms/frame contra 0,15. É o canvas 2D redesenhando 30 vezes por segundo.
+- O shader WebGL2 é o mais barato dos três por frame (1,05 ms), mesmo com o `fbm` de cinco oitavas.
+- Tudo junto fica em 2,62 ms de GPU por frame, 15,8% do orçamento de 16,6 ms de um frame a 60 fps. O script falha acima de 10 ms por frame.
+
+Limite: o headless não tem uma tela física; os números descrevem a rasterização e a apresentação num swap chain virtual. Servem para comparar cenários e achar regressão, não como benchmark absoluto.
+
 ## Pendente
 
-- Perfil de GPU do `backdrop-filter` e das partículas: o trace do renderer não mede custo de GPU.
 - Repetir o orçamento quando houver mais camadas de vidro ou mais de um canvas.

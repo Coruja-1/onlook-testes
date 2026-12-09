@@ -1,8 +1,8 @@
 # Handoff — sessão de integração Onlook + OpenCode
 
-Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch `main`, limpo e igual a `origin/main`. Último commit de código: `040ece7`. Worktree do Onlook limpo, no mesmo estado.
+Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch `main`, limpo e igual a `origin/main`. Último commit de código antes desta entrega: `040ece7`. Worktree do Onlook limpo, no mesmo estado.
 
-Esta sessão entregou: exportador de Preset e Registry (F9), testes de motion e orçamento de performance (F11/F12), guarda de sincronização do worktree (F13) e o BeamSlider (F14), incluindo camada de texto transparente.
+Esta sessão entregou: exportador de Preset e Registry (F9), testes de motion e orçamento de performance (F11/F12), guarda de sincronização do worktree (F13), o BeamSlider (F14) e o perfil de GPU do vidro e das partículas (F15), incluindo a camada de texto transparente do beam.
 
 Leitura inicial: `AGENTS.md`, `GLOSSARY.md`, `.scratch/onlook-integracao/{spec,findings,handoff}.md` e `.scratch/slide-card-beam.md`.
 
@@ -26,8 +26,9 @@ O Onlook trabalha numa cópia em git worktree. A fonte de verdade é este reposi
 1. `pnpm worktree:sync` publica `main`, rebaseia o worktree e instala. Ele recusa árvore suja (F13).
 2. `pnpm design:check` falha se Preset ou Registry estiverem velhos.
 3. `pnpm check:motion` precisa do dev server no ar; cobre shader e BeamSlider, com reduced motion no load e troca ao vivo.
-4. `list_frames` deve mostrar `server: live` e `errorCount: 0`. Se o HMR não aplicar depois do rebase, force navegação com `set_frame_url` para a mesma URL e um parâmetro novo.
-5. Edite em `main`, commite, rode `pnpm worktree:sync` de novo. Não edite o worktree pelo OpenCode; ele é a cópia do canvas.
+4. `pnpm check:gpu` mede o custo de GPU que o trace do renderer não vê. Precisa do dev server no ar e de Chromium com GPU real; aborta com código 2 se o renderer for SwiftShader.
+5. `list_frames` deve mostrar `server: live` e `errorCount: 0`. Se o HMR não aplicar depois do rebase, force navegação com `set_frame_url` para a mesma URL e um parâmetro novo.
+6. Edite em `main`, commite, rode `pnpm worktree:sync` de novo. Não edite o worktree pelo OpenCode; ele é a cópia do canvas.
 
 ## Arquivos
 
@@ -46,7 +47,7 @@ O Onlook trabalha numa cópia em git worktree. A fonte de verdade é este reposi
 - `src/components/sections/beam-stage.tsx`: demonstração do BeamSlider com cards do projeto.
 - `components_examples/<nome>/`: referências. O workflow está no `AGENTS.md`.
 - `design/`: artefatos gerados por `scripts/export-design.mjs`: `preset.json`, `tailwind-preset.cjs`, `registry.json`. Ver `design/README.md`.
-- `scripts/`: `dev.mjs`, `export-design.mjs`, `check-motion.mjs`, `sync-worktree.mjs`.
+- `scripts/`: `dev.mjs`, `export-design.mjs`, `check-motion.mjs`, `check-gpu.mjs`, `sync-worktree.mjs`.
 
 ## BeamSlider
 
@@ -76,6 +77,7 @@ Custo: dois loops de `requestAnimationFrame` (slider e partículas); partículas
 - F12: orçamento inicial: 60 fps no scroll com vidro, shader ~0,6 ms/frame, INP 32 ms.
 - F13: `pnpm worktree:sync` recusa worktree sujo antes de publicar, rebasear e instalar.
 - F14: BeamSlider renderiza no Frame com `errorCount: 0`; split e partículas ativos.
+- F15: `pnpm check:gpu` mede GPU por frame. Vidro parado custa zero (textura em cache); em scroll, 1,94 ms/frame. Tudo junto, 2,62 ms de 16,6 ms.
 
 Detalhe operacional: com a janela do Onlook minimizada, o Chromium não desenha o Frame e `capture_frame` devolve um load novo da URL salva, sem o scroll atual. Nesse caso, use o browser embutido no mesmo `localhost:3000` para inspeção visual e medição.
 
@@ -87,6 +89,7 @@ pnpm lint
 pnpm design:export
 pnpm design:check
 pnpm check:motion
+pnpm check:gpu
 pnpm worktree:sync
 
 # equivalentes manuais do sync
@@ -105,10 +108,11 @@ pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-co
 3. Performance: orçamento de vidro, shader e BeamSlider. Ver F12 e `.scratch/slide-card-beam.md`.
 4. Worktree: `scripts/sync-worktree.mjs`. Ver F13.
 5. BeamSlider: componente genérico, partículas, texto atrás, seção demo e tokens. Ver F14.
+6. GPU: `scripts/check-gpu.mjs` e `pnpm check:gpu`. Vidro, partículas e shader medidos na thread GPU. Ver F15.
 
 ## Pendências
 
-Nenhuma pendência aberta. Próximo aprofundamento opcional: perfil de GPU do `backdrop-filter` e das partículas, que o trace do renderer não mede.
+Nenhuma pendência aberta. Próximo aprofundamento opcional: repetir o orçamento de GPU quando houver mais camadas de vidro ou mais de um canvas.
 
 ## Estado do design
 

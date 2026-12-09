@@ -10,6 +10,7 @@
     "design:export": "node scripts/export-design.mjs",
     "design:check": "node scripts/export-design.mjs --check",
     "check:motion": "node scripts/check-motion.mjs",
+    "check:gpu": "node scripts/check-gpu.mjs",
     "worktree:sync": "node scripts/sync-worktree.mjs"
   },
   "dependencies": {

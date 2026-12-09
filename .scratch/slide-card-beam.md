@@ -38,6 +38,7 @@ Browser embutido, viewport 1936×932, shader pausado para isolar o slider:
 - Slider rodando 5 s: 622 `requestAnimationFrame` (slider + partículas), `FireAnimationFrame` 263 ms, `Commit` 145 ms, `RunTask` 1,67 s. Antes do throttle do rótulo e das partículas: 463 ms, 288 ms e 2,04 s.
 - Slider pausado 5 s: 89 ms de script, zero long task.
 - Partículas: 56 ambientes + até 120 do feixe, desenhadas a 30 fps. Rótulo de velocidade só escreve quando o inteiro muda; o split só escreve quando muda mais de 0,05%.
+- GPU (`pnpm check:gpu`, RX 580, ANGLE D3D11, 56 fps): base 0,15 ms/frame; vidro parado 0,15; vidro em scroll 1,94; partículas 2,03; shader 1,05; tudo 2,62. O vidro só custa quando o fundo muda. Ver F15 em `.scratch/onlook-integracao/findings.md`.
 
 ## Desvios registrados
 
@@ -49,4 +50,4 @@ Browser embutido, viewport 1936×932, shader pausado para isolar o slider:
 
 ## Verificação
 
-`pnpm lint`, `pnpm build`, `pnpm check:motion` (shader e slider, com reduced motion em load e troca ao vivo) e Frame do Onlook com `errorCount: 0`.
+`pnpm lint`, `pnpm build`, `pnpm check:motion` (shader e slider, com reduced motion em load e troca ao vivo), `pnpm check:gpu` e Frame do Onlook com `errorCount: 0`.

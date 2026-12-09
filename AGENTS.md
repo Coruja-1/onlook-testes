@@ -43,4 +43,5 @@ Components arrive as a reference example, then become project code.
 - Before rewriting a file the canvas may have edited, check the worktree for pending changes.
 - `design/` is generated. Change `globals.css` or `src/components/ui`, then run `pnpm design:export` and commit the artifacts. `pnpm design:check` fails when they are stale.
 - `pnpm check:motion` drives headless Chromium through the DevTools protocol to verify reduced motion and the `content-visibility` pause, which the Frame cannot emulate.
+- `pnpm check:gpu` does the same for the GPU cost of the glass and the particles, which the renderer trace does not see. It needs a real GPU and refuses to measure a SwiftShader fallback.
 - Onlook has no component panel. Components enter the design through page code.
