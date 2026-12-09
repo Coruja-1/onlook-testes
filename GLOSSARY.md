@@ -27,3 +27,11 @@ _Avoid_: biblioteca, library
 **Design Source**:
 Este repositório, editado pelo Onlook e pelo OpenCode.
 _Avoid_: arquivo de design, mockup, projeto Figma
+
+**Canvas**:
+Superfície do Onlook onde os Frames aparecem lado a lado.
+_Avoid_: tela, mesa de trabalho
+
+**Frame**:
+Objeto do Canvas que mostra a página de um servidor local.
+_Avoid_: preview, iframe, janela
