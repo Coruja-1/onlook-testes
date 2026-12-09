@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { VirtualCard } from "@/components/ui/virtual-card";
 
@@ -44,6 +45,13 @@ export function Showcase() {
           <Button variant="glass" size="sm">
             Button glass
           </Button>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-6 rounded-2xl border bg-muted/40 px-6 py-8">
+          <GlassButton size="sm">Generate</GlassButton>
+          <GlassButton>Generate</GlassButton>
+          <GlassButton size="lg">Generate</GlassButton>
+          <GlassButton disabled>Generate</GlassButton>
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
