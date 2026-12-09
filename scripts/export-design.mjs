@@ -227,6 +227,10 @@ module.exports = {
   emit("design/tailwind-preset.cjs", content);
 }
 
+function normalizeNewlines(text) {
+  return text ? text.replace(/\r\n/g, "\n") : text;
+}
+
 function jsDocOf(node) {
   const docs = node.jsDoc ?? [];
   const text = docs
@@ -234,7 +238,7 @@ function jsDocOf(node) {
     .filter(Boolean)
     .join(" ")
     .trim();
-  return text || null;
+  return text ? normalizeNewlines(text) : null;
 }
 
 function evaluateLiteral(node) {
@@ -323,21 +327,21 @@ function exportedNamesOf(sourceFile) {
 function localTypeText(typeText, sourceFile) {
   if (!typeText) return null;
   const name = typeText.trim();
-  if (!/^[A-Za-z_$][\w$]*$/.test(name)) return typeText;
+  if (!/^[A-Za-z_$][\w$]*$/.test(name)) return normalizeNewlines(typeText);
 
   for (const statement of sourceFile.statements) {
     if (ts.isTypeAliasDeclaration(statement) && statement.name.text === name) {
-      return statement.type.getText(sourceFile);
+      return normalizeNewlines(statement.type.getText(sourceFile));
     }
     if (ts.isInterfaceDeclaration(statement) && statement.name.text === name) {
       const heritage = (statement.heritageClauses ?? [])
         .map((clause) => clause.getText(sourceFile))
         .join(" & ");
-      return heritage || name;
+      return normalizeNewlines(heritage || name);
     }
   }
 
-  return typeText;
+  return normalizeNewlines(typeText);
 }
 
 function propsOf(node, sourceFile, checker) {
@@ -345,7 +349,7 @@ function propsOf(node, sourceFile, checker) {
   if (!parameter) return { props: [], inherits: [], typeText: null };
 
   const type = checker.getTypeAtLocation(parameter);
-  const typeText = parameter.type?.getText(sourceFile) ?? null;
+  const typeText = normalizeNewlines(parameter.type?.getText(sourceFile) ?? null) ?? null;
   const resolved = localTypeText(typeText, sourceFile);
   const inherits = [];
 
@@ -366,6 +370,7 @@ function propsOf(node, sourceFile, checker) {
     let propertyType = checker.typeToString(
       checker.getTypeOfSymbolAtLocation(symbol, node),
     );
+    propertyType = normalizeNewlines(propertyType);
     const optional = Boolean(symbol.flags & ts.SymbolFlags.Optional);
     if (optional) propertyType = propertyType.replace(/ \| undefined$/, "");
 
@@ -388,7 +393,7 @@ function defaultsOf(node) {
   for (const element of parameter.name.elements) {
     if (!element.initializer) continue;
     const name = element.propertyName?.getText() ?? element.name.getText();
-    defaults[name] = element.initializer.getText();
+    defaults[name] = normalizeNewlines(element.initializer.getText());
   }
   return defaults;
 }
