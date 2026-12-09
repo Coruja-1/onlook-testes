@@ -23,8 +23,12 @@ export function Showcase() {
   return (
     <section
       id="showcase"
-      className="relative isolate w-full overflow-hidden px-6 pb-24"
+      className="relative isolate w-full overflow-hidden px-6 py-24"
     >
+      <div
+        aria-hidden
+        className="showcase-stage pointer-events-none absolute inset-0 -z-10"
+      />
       <div className="mx-auto w-full max-w-5xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
