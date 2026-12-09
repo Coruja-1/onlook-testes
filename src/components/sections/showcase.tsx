@@ -1,0 +1,61 @@
+import { Button } from "@/components/ui/button";
+import { GlassCard } from "@/components/ui/glass-card";
+
+const specimens = [
+  {
+    title: "Glass padrão",
+    body: "Superfície translúcida com blur de token, borda suave e sombra em camadas.",
+    tag: "glass",
+  },
+  {
+    title: "Alta densidade",
+    body: "Mesmo componente com mais conteúdo. O blur não muda, o padding sim.",
+    tag: "denso",
+  },
+  {
+    title: "Com ação",
+    body: "O vidro aceita qualquer conteúdo, inclusive Button com asChild.",
+    tag: "ação",
+  },
+];
+
+export function Showcase() {
+  return (
+    <section
+      id="showcase"
+      className="relative isolate w-full overflow-hidden px-6 pb-24"
+    >
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">
+              GlassCard
+            </h2>
+            <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+              Três espécimes do mesmo Componente, sobre o mesmo fundo. O vidro
+              vem dos Design Tokens, não de valores fixos.
+            </p>
+          </div>
+          <Button variant="glass" size="sm">
+            Button glass
+          </Button>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {specimens.map((item) => (
+            <GlassCard key={item.title} className="flex flex-col gap-3 p-6">
+              <span className="inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                {item.tag}
+              </span>
+              <h3 className="text-base font-medium">{item.title}</h3>
+              <p className="text-sm text-muted-foreground">{item.body}</p>
+              <Button asChild variant="ghost" size="sm" className="mt-auto w-fit">
+                <a href="#componentes">Ver uso</a>
+              </Button>
+            </GlassCard>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

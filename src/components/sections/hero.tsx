@@ -48,11 +48,7 @@ export function Hero() {
           </div>
         </div>
 
-        <GlassCard className="relative overflow-hidden p-6">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-white/40 to-transparent mix-blend-soft-light"
-          />
+        <GlassCard className="p-6">
           <h2 className="text-sm font-medium text-muted-foreground">Inclui</h2>
           <ul id="componentes" className="mt-4 space-y-4">
             {capabilities.map((item) => (
