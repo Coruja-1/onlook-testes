@@ -1,4 +1,5 @@
 import { GlassCard } from "@/components/ui/glass-card";
+import { Button } from "@/components/ui/button";
 
 const capabilities = [
   {
@@ -36,18 +37,14 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#componentes"
-              className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Ver componentes
-            </a>
-            <a
-              href="https://github.com/Coruja-1/onlook-testes"
-              className="inline-flex h-11 items-center rounded-full border px-6 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Repositório
-            </a>
+            <Button asChild>
+              <a href="#componentes">Ver componentes</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href="https://github.com/Coruja-1/onlook-testes">
+                Repositório
+              </a>
+            </Button>
           </div>
         </div>
 
