@@ -57,6 +57,7 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - F10: `pnpm install` no worktree derruba o dev server em execução; o Onlook não reinicia sozinho. Suba `pnpm dev` no worktree e o Frame reconecta.
 - F11: motion e pausa por `content-visibility` verificados fora do Frame com `pnpm check:motion`.
 - F12: orçamento inicial medido: 60 fps no scroll com vidro, shader ~0,6 ms/frame, INP 32 ms.
+- F13: `pnpm worktree:sync` recusa worktree sujo e só então publica, rebaseia e instala.
 
 ## Comandos úteis
 
@@ -66,6 +67,7 @@ pnpm lint
 pnpm design:export
 pnpm design:check
 pnpm check:motion
+pnpm worktree:sync
 git push origin main
 git -C "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" rebase main
 pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile --store-dir "C:\.pnpm-store\v11"
@@ -77,7 +79,7 @@ pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-co
 1. Exportador: entregue. Preset e Registry gerados por `pnpm design:export`, com `pnpm design:check` para CI. Ver F9.
 2. Motion: `prefers-reduced-motion` e a pausa por `content-visibility` testados fora do Frame com `pnpm check:motion`. Ver F11.
 3. Performance: orçamento inicial medido e registrado. Repetir ao somar vidro ou canvas, e medir a GPU num perfil com tools de sistema. Ver F12.
-4. Antes de reescrever arquivo que o canvas possa ter editado, checar `git status` no worktree. Conflito de rebase nesse caso é comum; o commit do canvas costuma ficar obsoleto.
+4. Worktree: `pnpm worktree:sync` recusa canvas sujo e só então publica, rebaseia e instala. Ver F13.
 
 ## Estado do design
 

@@ -140,6 +140,16 @@ Medido no browser embutido, viewport 1936x932, DPR 1, dev server, shader em `102
 
 Limite: o trace é do renderer; o custo de GPU do `backdrop-filter` não aparece nele. O pacing de 60 fps sem queda é a evidência disponível de que não há jank neste cenário. Orçamento inicial: interação abaixo de 50 ms e shader perto de 0,6 ms/frame de main thread; medir de novo ao somar vidro ou canvas.
 
+## F13: a sincronização do worktree é uma guarda, não uma rotina manual
+
+`pnpm worktree:sync` (`scripts/sync-worktree.mjs`) faz o ciclo inteiro só quando é seguro:
+
+- Recusa `main` com mudança pendente.
+- Recusa worktree com edição do canvas pendente, e lista os arquivos. Rebase em cima disso é como o trabalho do canvas se perde.
+- Com os dois limpos: `git push origin main`, `git rebase main` no worktree e `pnpm install --frozen-lockfile --store-dir "C:\.pnpm-store\v11"`.
+
+O caminho do worktree vem de `ONLOOK_WORKTREE`; sem a variável, usa o caminho conhecido da máquina. O store explícito evita a recriação de `node_modules` do F10.
+
 ## Pendente
 
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
