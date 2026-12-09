@@ -40,6 +40,15 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        stage: {
+          DEFAULT: "hsl(var(--stage))",
+          foreground: "hsl(var(--stage-foreground))",
+        },
+        glow: {
+          warm: "hsl(var(--glow-warm))",
+          cool: "hsl(var(--glow-cool))",
+        },
+        gold: "hsl(var(--gold))",
       },
       borderRadius: {
         lg: "var(--radius)",

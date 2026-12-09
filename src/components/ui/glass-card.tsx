@@ -2,16 +2,35 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+type GlassCardProps = React.ComponentProps<"div"> & {
+  /** Dark surface for the glass to refract against a dark stage. */
+  tone?: "light" | "dark";
+  /** Gradient rim ring around the card edge. */
+  rim?: boolean;
+};
+
 export function GlassCard({
   className,
+  tone = "light",
+  rim = true,
   children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: GlassCardProps) {
   return (
     <div
-      className={cn("glass relative overflow-hidden rounded-lg", className)}
+      className={cn(
+        "glass relative overflow-hidden rounded-xl",
+        tone === "dark" && "glass-dark",
+        className,
+      )}
       {...props}
     >
+      {rim ? (
+        <div
+          aria-hidden
+          className="glass-rim pointer-events-none absolute inset-0 rounded-[inherit]"
+        />
+      ) : null}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-white/40 to-transparent mix-blend-soft-light"

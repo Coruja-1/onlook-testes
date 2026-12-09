@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "@/components/ui/glass-card";
+import { VirtualCard } from "@/components/ui/virtual-card";
 
 const specimens = [
   {
@@ -58,6 +59,28 @@ export function Showcase() {
               </Button>
             </GlassCard>
           ))}
+        </div>
+
+        <div className="mt-16">
+          <h3 className="text-lg font-medium tracking-tight">
+            Vidro sobre stage escura
+          </h3>
+          <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+            Mesmo Componente, tom escuro. A borda especular sai de um gradiente
+            com máscara, e o brilho segue o ponteiro.
+          </p>
+
+          <div className="stage-noise aurea-stage relative isolate mt-6 flex items-center justify-center overflow-hidden rounded-2xl px-6 py-12 sm:px-10">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-7 top-3.5 size-[190px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-warm)/0.42),hsl(var(--glow-warm)/0.08)_55%,transparent_72%)] blur-[1px]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute bottom-2 right-6 size-[210px] rounded-full bg-[radial-gradient(circle,hsl(var(--glow-cool)/0.36),hsl(var(--glow-cool)/0.06)_58%,transparent_74%)] blur-[1px]"
+            />
+            <VirtualCard />
+          </div>
         </div>
       </div>
     </section>

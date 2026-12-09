@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glasscard Sofisticado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-stage: #090a0f;
+      --font-display: 'Instrument Sans', sans-serif;
+      --font-body: 'Alata', sans-serif;
+      --font-mono: 'Source Code Pro', monospace;
+    }
+
+    html, body {
+      width: 100%;
+      background: var(--bg-stage);
+      color: #f4f5f7;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Ambient stage so backdrop-filter glass refraction reads clearly */
+    .stage {
+      position: relative;
+      width: 100%;
+      padding: 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(218, 173, 122, 0.24) 0%, rgba(218, 173, 122, 0) 48%),
+        radial-gradient(circle at 84% 78%, rgba(92, 124, 250, 0.26) 0%, rgba(92, 124, 250, 0) 52%),
+        radial-gradient(circle at 52% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 65%),
+        #090a0f;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural light rings behind the glass */
+    .orb-accent {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .orb-accent--warm {
+      width: 190px;
+      height: 190px;
+      top: 14px;
+      left: 28px;
+      background: radial-gradient(circle, rgba(232, 189, 138, 0.42) 0%, rgba(232, 189, 138, 0.08) 55%, transparent 72%);
+    }
+
+    .orb-accent--cool {
+      width: 210px;
+      height: 210px;
+      bottom: 8px;
+      right: 24px;
+      background: radial-gradient(circle, rgba(108, 140, 255, 0.36) 0%, rgba(108, 140, 255, 0.06) 58%, transparent 74%);
+    }
+
+    /* Fine noise overlay to prevent gradient banding */
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 3D Perspective wrapper */
+    .card-perspective {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      perspective: 1000px;
+    }
+
+    /* Main Glasscard */
+    .glass-card {
+      --mx: 50%;
+      --my: 30%;
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      padding: 26px 28px 24px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(255, 255, 255, 0.035) 52%,
+        rgba(255, 255, 255, 0.065) 100%
+      );
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      box-shadow:
+        0 28px 60px -16px rgba(0, 0, 0, 0.72),
+        0 8px 24px -8px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Specular gradient rim border */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.12) 38%,
+        rgba(255, 255, 255, 0.05) 68%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Cursor-following specular light sheen */
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 36%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Top Row */
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+
+    /* Middle Row: Chip & Contactless */
+    .card-hardware {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .emv-chip {
+      width: 40px;
+      height: 29px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(236, 206, 166, 0.85) 0%, rgba(188, 150, 102, 0.65) 55%, rgba(232, 204, 168, 0.8) 100%);
+      border: 1px solid rgba(255, 240, 218, 0.45);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .emv-chip svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tier-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(232, 198, 152, 0.92);
+    }
+
+    /* Card Number Row */
+    .card-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .card-number {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.78);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Footer Metadata */
+    .card-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .meta-group {
+      display: flex;
+      gap: 28px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    .meta-value {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+      letter-spacing: 0.02em;
+    }
+
+    .meta-value--mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+
+    .nfc-icon {
+      color: rgba(255, 255, 255, 0.58);
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="orb-accent orb-accent--warm"></div>
+    <div class="orb-accent orb-accent--cool"></div>
+
+    <div class="card-perspective">
+      <article class="glass-card" id="glassCard" aria-label="Cartão virtual Aurea Private">
+        <header class="card-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 19H4L12 3Z" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="12" cy="14" r="2.2" fill="rgba(232,198,152,0.95)" />
+              </svg>
+            </div>
+            <span class="brand-name">Aurea Private</span>
+          </div>
+
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ativo</span>
+          </div>
+        </header>
+
+        <div class="card-hardware">
+          <div class="emv-chip" aria-hidden="true">
+            <svg viewBox="0 0 40 29" fill="none">
+              <path d="M14 0V29M26 0V29M0 10H14M0 19H14M26 10H40M26 19H40" stroke="rgba(90, 62, 28, 0.42)" stroke-width="1" />
+              <rect x="14" y="8" width="12" height="13" rx="2" stroke="rgba(90, 62, 28, 0.42)" stroke-width="1" />
+            </svg>
+          </div>
+          <span class="tier-label">Black Edition</span>
+        </div>
+
+        <div class="card-number-row">
+          <div class="card-number" id="cardNumber">••••  ••••  ••••  4829</div>
+          <button
+            type="button"
+            class="toggle-btn"
+            id="toggleNumber"
+            aria-label="Mostrar ou ocultar número do cartão"
+            title="Mostrar número"
+          >
+            <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <footer class="card-footer">
+          <div class="meta-group">
+            <div class="meta-item">
+              <span class="meta-label">Titular</span>
+              <span class="meta-value">Rafael Mendes</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Validade</span>
+              <span class="meta-value meta-value--mono">09/29</span>
+            </div>
+          </div>
+
+          <div class="nfc-icon" aria-label="Pagamento por aproximação" title="Contactless">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M8.5 16.5a6.5 6.5 0 0 1 0-9" />
+              <path d="M12 19a10 10 0 0 1 0-14" />
+              <path d="M5.2 14a3.2 3.2 0 0 1 0-4" />
+            </svg>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('glassCard');
+    const toggleBtn = document.getElementById('toggleNumber');
+    const cardNumber = document.getElementById('cardNumber');
+    let revealed = false;
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+
+      const rotateY = ((x / rect.width) - 0.5) * 10;
+      const rotateX = ((y / rect.height) - 0.5) * -10;
+
+      card.style.setProperty('--mx', `${px}%`);
+      card.style.setProperty('--my', `${py}%`);
+      card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      revealed = !revealed;
+      cardNumber.textContent = revealed
+        ? '4532  8910  3347  4829'
+        : '••••  ••••  ••••  4829';
+      toggleBtn.title = revealed ? 'Ocultar número' : 'Mostrar número';
+    });
+  </script>
+</body>
+</html>
