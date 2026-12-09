@@ -1,6 +1,6 @@
 # Handoff — sessão de integração Onlook + OpenCode
 
-Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch de trabalho: `main`, limpo, última entrega `d47d594`.
+Data: 2026-12-09. Repositório: `D:\Projetos\AI\OpenCode\onlook-testes`. Branch de trabalho: `main`, limpo. Esta sessão entregou o exportador de Preset e Registry (F9).
 
 Este arquivo existe para outra sessão continuar sem reler o histórico. Leia `AGENTS.md`, `GLOSSARY.md` e `.scratch/onlook-integracao/` antes de mexer no código.
 
@@ -15,7 +15,7 @@ O Onlook trabalha numa cópia em git worktree. A fonte de verdade é este reposi
 - Node `v22.22.0`, pnpm `12.26.0`. Sem bun.
 - Onlook Studio 2.1.4 em `D:\Programas\Onlook.exe`.
 - Worktree ativo: `C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin`, branch `coruja-1/hero-design`.
-- Dev server do Frame: `http://localhost:3000`, iniciado pelo Onlook.
+- Dev server do Frame: `http://localhost:3000`. O Onlook normalmente inicia; depois de um install no worktree, suba manualmente (F10).
 - MCP do Onlook registrado no OpenCode como servidor `onlook`, via o bridge stdio `C:\Users\Corujão\AppData\Roaming\Onlook Studio\mcp-bridge.mjs`. Fora do OpenCode, o servidor HTTP fica em `127.0.0.1:47820` com token em `mcp.json`. O token e a porta mudam a cada abertura; use o bridge, nunca a URL fixa.
 
 ## Ciclo de trabalho
@@ -54,6 +54,7 @@ Para HMR que não aplica depois do rebase, force navegação: `set_frame_url` pa
 - F6: dependência nova exige install no worktree, senão o Frame quebra com `Module not found`.
 - F7: não existe painel de componentes. Componente entra no design pelo código da página.
 - F8: WebGL2 renderiza e é capturado. Dois defeitos clássicos: não chamar `loseContext()` em cleanup de React, e atribuir o uniform de resolução em todo mount.
+- F10: `pnpm install` no worktree derruba o dev server em execução; o Onlook não reinicia sozinho. Suba `pnpm dev` no worktree e o Frame reconecta.
 
 ## Comandos úteis
 
@@ -65,6 +66,7 @@ pnpm design:check
 git push origin main
 git -C "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" rebase main
 pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" install --frozen-lockfile
+pnpm --dir "C:\Users\Corujão\AppData\Roaming\Onlook Studio\workspaces\github-com-coruja-1-onlook-testes\teal-merlin" run dev -- --port 3000 --hostname 0.0.0.0
 ```
 
 ## Pendências

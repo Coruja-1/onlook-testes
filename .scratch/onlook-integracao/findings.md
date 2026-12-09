@@ -99,6 +99,18 @@ Verificação no Frame: os 34 tokens do Preset conferem com `getComputedStyle` d
 
 Consequência: o Preset pode ser publicado junto do projeto sem cópia manual. O Registry ainda não tem consumidor no Onlook 2.1.4, que não expõe painel de Componentes (F7); ele serve para artifact e para versões futuras.
 
+## F10: install no worktree derruba o dev server em execução
+
+`pnpm install` recriou `node_modules` enquanto o dev server rodava. O Turbopack passou a falhar em toda dependência (`Module not found: @swc/helpers`, `class-variance-authority`, `clsx`, `@radix-ui/react-slot`), porque os módulos em memória apontavam para caminhos recriados.
+
+O Onlook não reinicia o servidor sozinho: `list_frames` mostrou `server: dead`, e nem fechar e reabrir a aba do Projeto subiu o servidor de novo. A recuperação é subir o dev server fora do Onlook e apontar o Frame:
+
+```bash
+pnpm --dir "<worktree>" run dev -- --port 3000 --hostname 0.0.0.0
+```
+
+Depois disso `server` volta a `live`, sem precisar mudar a URL do Frame. Consequência: depois de `pnpm install` no worktree, reiniciar o dev server antes de confiar no Frame.
+
 ## Pendente
 
 - Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
