@@ -19,7 +19,7 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        "glass relative overflow-hidden rounded-xl",
+        "glass relative overflow-hidden rounded-card",
         tone === "dark" && "glass-dark",
         className,
       )}
@@ -33,7 +33,10 @@ export function GlassCard({
       ) : null}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-white/40 to-transparent mix-blend-soft-light"
+        className={cn(
+          "pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br to-transparent mix-blend-soft-light",
+          tone === "dark" ? "from-white/10" : "from-white/40",
+        )}
       />
       {children}
     </div>

@@ -51,6 +51,7 @@ const config: Config = {
         gold: "hsl(var(--gold))",
       },
       borderRadius: {
+        card: "var(--radius-card)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
