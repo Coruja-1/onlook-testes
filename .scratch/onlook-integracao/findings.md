@@ -54,6 +54,14 @@ Evidência: o rebase de `ba229d4` sobre `e9a8f52` conflitou em `src/app/page.tsx
 
 Consequência: antes de reescrever um arquivo no OpenCode, verificar se o canvas tem edição pendente nele.
 
+## F6: dependência nova exige install no worktree
+
+O Onlook roda o install só na criação do projeto. Um commit que adiciona dependência passa no rebase e quebra o frame com `Module not found`.
+
+Evidência: `pnpm add @radix-ui/react-slot` na source. O frame exibiu `Build Error: Module not found: Can't resolve '@radix-ui/react-slot'` até rodar `pnpm install --frozen-lockfile` no worktree.
+
+Consequência: depois de qualquer commit que mude `package.json` ou `pnpm-lock.yaml`, rodar o install no worktree antes de confiar no canvas.
+
 ## Pendente
 
 - Shader WebGL no canvas do Onlook. O guia `apply-webgl-shaders` da Modern Web Guidance está gated, porque `canvas-html` é feature volátil. Um shader via `<canvas>` com WebGL puro não depende disso.
