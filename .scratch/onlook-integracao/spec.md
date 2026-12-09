@@ -25,3 +25,13 @@ Fora: autenticação, banco de dados, deploy.
 ## Restrição conhecida
 
 O rebase reescreve arquivos de uma vez. Um commit do canvas que edite o mesmo trecho de um arquivo reescrito gera conflito. O commit do canvas costuma ficar obsoleto quando o trecho foi substituído.
+
+## Workflow de componente
+
+Componentes começam como referência e terminam como código do projeto.
+
+1. A referência fica em `components_examples/<nome>/`, com o HTML e a imagem.
+2. Análise antes do código: o que transfere e o que não transfere. Observar cor fixa, raio fixo, fonte de terceiro, interação só de mouse, ausência de `prefers-reduced-motion` e marcação que quebra a página.
+3. Implementação em `src/components/ui/`, com utilitários na marcação, conforme a ADR-0002. Valor que se repete vira Design Token em `src/app/globals.css` e `tailwind.config.ts`.
+4. Verificação no Frame pelo MCP `onlook`: `evaluate_in_frame` para estilo computado, `capture_frame` para o visual.
+5. Desvios da referência registrados no commit ou neste diretório.

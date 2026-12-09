@@ -25,3 +25,20 @@ Issues and specs live as markdown files under `.scratch/`. See `docs/agents/issu
 ### Domain docs
 
 Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
+
+## Component workflow
+
+Components arrive as a reference example, then become project code.
+
+1. Put the reference under `components_examples/<name>/`, with the HTML and any image.
+2. Analyse before coding. Say what transfers and what does not. Watch for hardcoded colours, fixed radii, third-party fonts, cursor-only interactions, missing `prefers-reduced-motion`, and markup that breaks the page.
+3. Implement under `src/components/ui/`. Style with utilities in the markup, per `docs/adr/0002-utilitarios-em-vez-de-classes-de-componente.md`. Values that repeat become Design Tokens in `src/app/globals.css` and `tailwind.config.ts`.
+4. Verify in the Onlook Frame through the `onlook` MCP server: `evaluate_in_frame` for computed styles, `capture_frame` for the look.
+5. Record deviations from the reference in the commit message or in `.scratch/`.
+
+## Working with Onlook
+
+- The Onlook worktree is a copy. Publish source changes with `git push origin main`, then `git rebase main` inside the worktree.
+- After any commit that changes `package.json` or `pnpm-lock.yaml`, run `pnpm install --frozen-lockfile` in the worktree.
+- Before rewriting a file the canvas may have edited, check the worktree for pending changes.
+- Onlook has no component panel. Components enter the design through page code.
