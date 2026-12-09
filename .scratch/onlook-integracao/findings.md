@@ -162,5 +162,5 @@ A janela do Onlook estava minimizada na hora da captura, então o Chromium não 
 
 ## Pendente
 
-- Orçamento de `backdrop-filter` e de shader: medir impacto em INP e pintura quando houver várias camadas de vidro e mais de um canvas.
-- Testar `prefers-reduced-motion` e a pausa por `content-visibility` com emulação fora do Frame.
+- Perfil de GPU do `backdrop-filter` e das partículas: o trace do renderer não mede custo de GPU.
+- Repetir o orçamento quando houver mais camadas de vidro ou mais de um canvas.

@@ -35,3 +35,11 @@ _Avoid_: tela, mesa de trabalho
 **Frame**:
 Objeto do Canvas que mostra a página de um servidor local.
 _Avoid_: preview, iframe, janela
+
+**Beam**:
+Efeito de feixe central que corta um item do slider entre conteúdo e camada de trás.
+_Avoid_: raio, laser, scanner
+
+**Split**:
+Percentual do item coberto pela camada de trás, definido pela posição do Beam.
+_Avoid_: máscara, clip, corte
