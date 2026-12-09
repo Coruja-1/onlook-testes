@@ -125,7 +125,7 @@ function CodeBack({
   return (
     <div
       aria-hidden
-      className="absolute inset-0 overflow-hidden bg-stage px-2 py-2 font-mono text-[10px] leading-[12px] text-[hsl(var(--beam)/0.6)] [mask-image:linear-gradient(to_right,black,black_55%,transparent)]"
+      className="absolute inset-0 overflow-hidden rounded-[inherit] px-2 py-2 font-mono text-[10px] leading-[12px] text-[hsl(var(--beam)/0.6)] [mask-image:linear-gradient(to_right,black,black_55%,transparent)]"
     >
       <span className="beam-code-flicker block whitespace-pre">{text}</span>
     </div>
@@ -509,7 +509,7 @@ export function BeamSlider({
                 }
                 aria-hidden={entry.duplicate || undefined}
                 inert={entry.duplicate || undefined}
-                className="relative shrink-0 overflow-hidden rounded-card border border-white/10 bg-stage shadow-[0_18px_44px_-24px_rgb(0_0_0/0.9)]"
+                className="relative shrink-0 rounded-card"
                 style={
                   {
                     width: itemWidth,
@@ -518,7 +518,7 @@ export function BeamSlider({
                   } as React.CSSProperties
                 }
               >
-                <div className="beam-item-back absolute inset-0 z-0 bg-stage">
+                <div className="beam-item-back absolute inset-0 z-0 overflow-hidden rounded-[inherit]">
                   {entry.back ?? (
                     <CodeBack
                       index={entry.index}
@@ -527,7 +527,7 @@ export function BeamSlider({
                     />
                   )}
                 </div>
-                <div className="beam-item-front absolute inset-0 z-10">
+                <div className="beam-item-front absolute inset-0 z-10 overflow-hidden rounded-[inherit] border border-white/10 shadow-[0_18px_44px_-24px_rgb(0_0_0/0.9)]">
                   {entry.content}
                 </div>
               </div>
