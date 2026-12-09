@@ -21,7 +21,8 @@ function emit(relativePath, content) {
 
   if (checkMode) {
     const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : "";
-    if (current !== content) mismatches.push(relativePath);
+    const normalize = (text) => text.replace(/\r\n/g, "\n");
+    if (normalize(current) !== normalize(content)) mismatches.push(relativePath);
     return;
   }
 
