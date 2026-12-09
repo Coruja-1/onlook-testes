@@ -7,7 +7,7 @@ Implementação: `src/components/ui/beam-slider.tsx`, `beam-particles.tsx`, `src
 
 - Marquee infinito com inércia: posição, velocidade, direção, atrito até uma velocidade mínima.
 - Arrasto por ponteiro com inércia, roda horizontal e controles de pausa, reset, direção e leitura de velocidade.
-- Feixe central que divide cada card: à direita aparece o conteúdo, à esquerda a camada de trás. O corte é um percentual por card, sem ler o DOM a cada frame.
+- Feixe central que divide cada card: à direita aparece o conteúdo, à esquerda a camada de trás. O corte é um percentual por card, sem ler o DOM a cada frame. A camada de trás é transparente: mostra o stage e o brilho do feixe, sem painel preto atrás do texto. Borda e sombra ficam só na camada da frente, então o corte não desenha emenda.
 - Partículas emitidas pelo feixe, com intensidade maior enquanto algum card está sendo cortado.
 - Texto atrás como slot por item (`back`), com gerador determinístico de código.
 
