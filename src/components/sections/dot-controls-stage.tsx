@@ -140,7 +140,7 @@ export function DotControlsStage({
               </div>
             </div>
 
-            <div className={`flex flex-wrap items-start justify-center gap-10 ${textSize}`}>
+            <div className="flex flex-wrap items-start justify-center gap-10">
               <DotSlider
                 label="Brightness"
                 value={brightness}

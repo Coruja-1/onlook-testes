@@ -196,7 +196,9 @@ export function DotSlider({
   const display = format ? format(value) : String(Math.round(value));
 
   return (
-    <div className={cn("flex flex-col items-center gap-2", className)} {...props}>
+    // Base fixa de 12px: a geometria do controle é em e não pode seguir o
+    // tamanho de texto do stage. Só rótulo e valor escalam.
+    <div className={cn("flex flex-col items-center gap-2 text-[12px]", className)} {...props}>
       <div
         ref={rootRef}
         role="slider"
@@ -221,8 +223,10 @@ export function DotSlider({
       >
         <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />
       </div>
-      <div className="mt-1 text-[0.92em] uppercase tracking-[0.08em]">{label}</div>
-      <div className="text-[1em] tabular-nums text-[color:var(--dot-accent)]">{display}</div>
+      <div className="mt-1 text-[length:var(--stage-text,0.92em)] uppercase tracking-[0.08em]">{label}</div>
+      <div className="text-[length:var(--stage-text,1em)] tabular-nums text-[color:var(--dot-accent)]">
+        {display}
+      </div>
     </div>
   );
 }

@@ -38,9 +38,13 @@ Guias consultados (Modern Web Guidance): `large-scene-rendering`,
 - Sem `prefers-reduced-motion`: a intro é pulada e vai direto aos alvos.
 - Loop de animação livre: não existe aqui; redraw só quando o valor muda. O único rAF é
   a intro de 1,25s, com cleanup.
+- Tamanho de texto: no pen as classes `font-size-*` só atingem nós de texto. A primeira
+  versão aplicava `--stage-text` no container dos sliders e a geometria deles é em, então
+  o controle inteiro crescia. Correção: `DotSlider` fixa a base em `text-[12px]` para a
+  geometria e lê `--stage-text` só em rótulo e valor. Medido: com `--stage-text` de 14px
+  para 22px, a caixa fica em 126x264 e só a fonte muda.
 
 ## Provas (browser interno, `localhost:3100`)
-
 (a) Screenshot lado a lado com o pen: mesma grade, mesmo preenchimento, ícones invertidos
     iguais; diferença visível é a fonte do projeto e a moldura do stage.
 (b) Propriedades computadas: `data-theme=light`, `--stage-bg=hsl(223 10% 88.6%)`,

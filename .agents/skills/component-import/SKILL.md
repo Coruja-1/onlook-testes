@@ -34,15 +34,27 @@ Anote 1–3 conceitos existentes que o novo Componente pode compor. **Portão:**
 
 ### 1. Capturar
 
-1. `browser.tabs.open({ url: "<pen ou demo>" })`.
-2. `browser.evaluate` com o conteúdo de `scripts/extract_pen.js` (é uma expressão única). Para site comum, extraia o que houver: `document.documentElement.outerHTML`, e o CSS/JS referenciado se acessível.
+Caminho barato primeiro — sem browser e sem custo de contexto:
+
+```sh
+python .agents/skills/component-import/scripts/capture_pen.py "<url do pen>" --name <slug>
+```
+
+Grava `components_examples/<slug>/capture.json` e imprime só os tamanhos. O CodePen responde
+403 a `urllib` sem headers, mas serve a página a um UA de browser; o payload fica em
+`textarea#init-data`.
+
+Se falhar (exit 4), use o browser:
+
+1. `browser.tabs.open({ url })`.
+2. `browser.evaluate` com o conteúdo de `scripts/extract_pen.js` (expressão única).
 3. Grave o retorno em `components_examples/<slug>/capture.json`.
 
-**Portão:** `capture.json` existe e tem `html`, `css` ou `js` não vazio, e `css_pre_processor`/`js_pre_processor` iguais a `none`.
+**Portão:** `capture.json` existe e tem `html`, `css` ou `js` não vazio, e `css_pre_processor`/`js_pre_processor` iguais a `none` (o script já para com exit 3 caso contrário).
 
 Falhou a captura (pen privado, login, bloqueio): peça export `.zip` do CodePen ou a colagem do código. Duas tentativas e para. **Proibido reconstruir por descrição.**
 
-Captura acima de ~24KB: não passe pelo contexto, peça o export.
+Captura acima de ~24KB no caminho do browser: peça o export em vez de passar pelo contexto.
 
 ### 2. Analisar
 
