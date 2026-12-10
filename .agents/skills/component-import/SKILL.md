@@ -1,77 +1,135 @@
 ---
 name: component-import
 description: |
-  Import a CodePen/demo/blog HTML+CSS reference and rebuild it as a project Component.
-  Trigger for: "codepen", "dribbble/shot to component", "recreate this effect", "reference html/css",
-  "import this component", "rebuild this demo", or any URL/file with reference markup + styles.
-  Produces: condensed briefing, reusable effect concepts, faithful-but-usable rebuild, Onlook preview.
+  Import a CodePen/demo/blog reference that ships code (HTML, CSS, JS) and rebuild it as a project Component.
+  Trigger for: "codepen", "recreate this effect", "reference html/css", "import this component",
+  "rebuild this demo", or any URL/folder holding real markup plus styles and behaviour.
+  Produces: capture, condensed briefing, confirmed effect concepts recorded in the ledger, faithful-but-usable rebuild, Onlook staging.
+  Needs code: a screenshot alone is a design brief, not an import.
 ---
 
 # Component Import
 
-Rebuild an external reference as a native Component. Fidelity serves usability, never the reverse.
+Reconstruir uma referência externa como Componente nativo. Fidelidade serve usabilidade, nunca o contrário.
 
-## 0. Rules (read once)
+## 0. Antes de tudo
 
-- Token budget: never paste raw HTML/CSS into context. Run the parser first, read `summary.md` only, pull slices on demand.
-- `modern-web-guidance` skill runs BEFORE writing code (mandatory per that skill). One `search` per concept, `retrieve` only matched guides.
-- Project law: utilities in markup, not component classes (`docs/adr/0002-*`); repeating values become Design Tokens (`src/app/globals.css` + `tailwind.config.ts`); vocabulary from `GLOSSARY.md`.
-- Non-negotiables in every rebuild: keyboard path for cursor-only interactions, `prefers-reduced-motion` via `src/hooks/use-prefers-reduced-motion.ts`, no hardcoded third-party fonts, no fixed-px radii that break layout, pause offscreen work (`content-visibility` / IntersectionObserver).
+- **Consultar o ledger** (`docs/effects/EFFECTS.md`) — é a memória de efeitos do projeto. Compor a partir dela é obrigatório, não opcional.
+- `modern-web-guidance`: `search` antes de escrever código, `retrieve` só dos guias que casaram. Rode antes da fase 5.
+- Lei do projeto: utilitários na marcação (`docs/adr/0002-*`), valores repetidos viram Design Token (`globals.css` + `tailwind.config.ts`), vocabulário do `GLOSSARY.md`.
+- Nunca colar HTML/CSS/JS cru no contexto. `summary.md` é o único arquivo lido de saída; o resto vem por fatia com `--budget`.
+- Sem código não há importação. Título, descrição, memória ou screenshot não substituem a fonte.
 
-## 1. Capture reference (~1 tool call)
+## Fases (cada uma tem portão; portão falhou, pare)
+
+### 0. Consultar o ledger
 
 ```sh
-python .agents/skills/component-import/scripts/fetch_reference.py "<url-or-local-path>" --name <slug>
+python .agents/skills/component-import/scripts/effects.py list
+python .agents/skills/component-import/scripts/effects.py list --guide <guide-id>
+python .agents/skills/component-import/scripts/effects.py list --component <slug> --full
 ```
 
-- `<slug>`: kebab-case, becomes `components_examples/<slug>/` + `src/components/ui/<slug>.tsx`.
-- Read ONLY `components_examples/<slug>/summary.md`. It lists structure stats, detected concepts with guide ids, and token samples.
-- CodePen shell pages carry no code: if `css_chars` is ~0, ask user to paste HTML/CSS into `raw/` files, then re-run with the local path. Do not crawl further.
-- Split refs (separate `.css` file): append `--extra-css path/to.css`.
-- Need detail? Pull one slice, capped: `--slice css-vars|selectors|body --budget-chars 2000`.
+Anote 1–3 conceitos existentes que o novo Componente pode compor. **Portão:** você consegue dizer o que já existe e o que é genuinamente novo.
 
-## 2. Extract concepts (report the count)
+### 1. Capturar
 
-From `summary.json → concepts`, confirm each against the actual slice and report:
+1. `browser.tabs.open({ url: "<pen ou demo>" })`.
+2. `browser.evaluate` com o conteúdo de `scripts/extract_pen.js` (é uma expressão única). Para site comum, extraia o que houver: `document.documentElement.outerHTML`, e o CSS/JS referenciado se acessível.
+3. Grave o retorno em `components_examples/<slug>/capture.json`.
 
-`N conceitos reaproveitáveis: <concept> → guia <guide-id> (+ o que vira padrão novo)`.
+**Portão:** `capture.json` existe e tem `html`, `css` ou `js` não vazio, e `css_pre_processor`/`js_pre_processor` iguais a `none`.
 
-Concept families and their canonical guides:
+Falhou a captura (pen privado, login, bloqueio): peça export `.zip` do CodePen ou a colagem do código. Duas tentativas e para. **Proibido reconstruir por descrição.**
 
-| Family | Signals | Guide id |
-|---|---|---|
-| Scroll | ScrollTrigger, view-timeline, sticky, parallax, scrub | `scroll-entry-exit-effects`, `parallax-scroll-effects`, `scrollytelling`, `scroll-progress-indicator` |
-| Pointer | hover spotlight, tilt 3D, magnetic, mousemove | `motion`, `physics-based-easing` |
-| Motion | keyframes, transitions, entry/exit, view transitions | `animate-element-entry-exit`, `motion` |
-| Shader/Canvas | WebGL/GLSL/three, `<canvas>`, particles, blend/blur glow | `apply-webgl-shaders`, `visual-effects`, `large-scene-rendering` |
-| Layout | anchor positioning, container queries, clamp() | `anchor-positioning-tab-underline`, `size-aware-styling`, `fluid-scaling` |
+Captura acima de ~24KB: não passe pelo contexto, peça o export.
 
-Drop false positives (dead keyframes, cursor-only handlers with no fallback). Each kept concept must name where else in the project it could be reused.
+### 2. Analisar
 
-## 3. Decide fidelity × usability (say it out loud)
+```sh
+python .agents/skills/component-import/scripts/analyze_reference.py \
+  --capture components_examples/<slug>/capture.json --name <slug>
+```
 
-Write 4–8 lines before coding: what transfers / what does not / what changes and why.
+Ler **só** `components_examples/<slug>/summary.md` (teto 1.2KB). Detalhe por fatia, sempre com teto:
 
-| Keep faithful | Adapt or drop |
-|---|---|
-| Rhythm, hierarchy, motion intent, brand of the effect | Hardcoded colors → Design Tokens; fixed radii → `rounded-card`/scale; external fonts → system stack; cursor-only → keyboard + touch; infinite heavy loops → paused offscreen + reduced-motion static frame |
+```sh
+... --slice behavior --budget 1200   # listeners, timers, observers, globals, libs
+... --slice css-vars --budget 800    # cores, vars, raios, fontes, durações
+... --slice selectors --budget 600
+... --slice body --budget 1200       # estrutura sem scripts/styles
+... --slice js --budget 1500         # último recurso: só o trecho que decide algo
+```
 
-Retrieve the matched `modern-web-guidance` guides now (Step 2 ids + `motion`/`accessibility` when behavior changes). Note deviations for the commit/`.scratch/` record.
+**Portão:** você sabe o comportamento (eventos, loop, ciclo de vida) sem ter lido o JS cru inteiro.
 
-## 4. Rebuild (project shape)
+### 3. Confirmar conceitos e buscar guias
 
-- Reference stays in `components_examples/<slug>/` (HTML + image + `summary.md`).
-- Component in `src/components/ui/<slug>.tsx`: props typed, `cn()` from `@/lib/utils`, utilities in markup, `aria-hidden` on decorative layers.
-- Tokens in `globals.css` + `tailwind.config.ts` when a value repeats or the canvas must edit it.
-- Mirror existing section pattern (`src/components/sections/*-stage.tsx`, e.g. `beam-stage.tsx`): one `<section id="<slug>">` with 2–4 specimens of the same Component, wire into `src/app/page.tsx`.
-- Then: `pnpm lint`, `pnpm design:export`, `pnpm design:check`.
+Do `summary.json → concepts`, confirme cada um contra o `behavior` e descarte falso positivo (keyframe morto, handler sem fallback). Relate:
 
-## 5. Stage in Onlook
+`N conceitos reaproveitáveis: <id> → guia <guide-id> (+ onde mais serviria)`
 
-- Dev server + Frame showing the section route (per `AGENTS.md` working-with-Onlook).
-- Verify with `evaluate_in_frame` (computed styles of the effect layer) and `capture_frame` (look vs reference). Fix from the Frame, not from memory.
-- Record in commit/`.scratch/<slug>.md`: reference URL, concept count, transfers-vs-drops, guide ids consulted.
+Famílias: scroll, pointer, motion, shader, canvas, visual, layout, theme, a11y, type. Sem guia correspondente, registre `none` — **nunca invente id**.
 
-## Done when
+**Portão:** cada conceito tem evidência no código e um destino de reuso nomeado.
 
-`summary.md` exists, concept count reported, component + stage section render in a Frame, checks pass (`lint`, `design:check`, motion/GPU checks for animated/shader work), deviations recorded.
+### 4. Decidir fidelidade × usabilidade
+
+Escreva 4–8 linhas antes de codar: o que transfere, o que não transfere, o que muda e por quê.
+
+- Padrão `native`: tokens do projeto, escala de raio, fonte do sistema, layout fluido.
+- `fidelity=high` (só quando pedido): valor cru sem token entra como utilitário arbitrário (`bg-[hsl(120,100%,20%)]`, `shadow-[0_0_9px_...]`). `style={{}}` inline só quando CSS não expressa.
+- Nos dois modos, portões obrigatórios: teclado para interação de ponteiro, `prefers-reduced-motion` via `src/hooks/use-prefers-reduced-motion.ts`, pausa fora de tela, sem fonte de terceiro, sem lib nova.
+
+**Portão:** a lista de desvios está escrita e você consegue justificar cada um.
+
+### 5. Reconstruir
+
+- Componente em `src/components/ui/<slug>.tsx`; tipos nas props, `cn()`, utilitários na marcação, `aria-hidden` no decorativo.
+- Cabeçalho do arquivo lista **conceito → guide id** e os desvios, no formato do `matrix-terminal.tsx`.
+- Referência fica em `components_examples/<slug>/` (`capture.json`, `source/`, `summary.md`).
+- Seção em `src/components/sections/<slug>-stage.tsx` com 2–4 espécimes do mesmo Componente, ligada em `src/app/page.tsx`.
+- Lib de terceiro: usa se já está em `package.json`; senão reimplementa nativo.
+
+**Portão:** `pnpm lint` e `pnpm build` verdes.
+
+### 6. Verificar no browser
+
+Animações e timing se medem no browser interno contra o dev server local, nunca no Frame (o Frame roda sem GPU e suspende `requestAnimationFrame`).
+
+- (a) Screenshot lado a lado referência × componente.
+- (b) Propriedades computadas (`getComputedStyle`, `getImageData`, `measureText`) para cor, blur, tamanho, posição.
+- (c) Métricas de movimento: quadros por segundo, tempo até fim do ciclo, prova de que o loop parou.
+
+Sem ferramenta de diff de pixel.
+
+**Portão:** três provas anexadas no `.scratch/<slug>.md`; estado final estável depois do último frame.
+
+### 7. Registrar
+
+```sh
+python .agents/skills/component-import/scripts/effects.py append \
+  --id <conceito> --family <familia> --guide <guide-id> \
+  --mechanism "<mecanismo>" --where src/components/ui/<slug>.tsx \
+  --component <slug> --params "<valores>" --caveat "<armadilha>"
+```
+
+`append` deduplica por id: conceito existente recebe o componente em `usado por`. Conceito novo entra como linha nova.
+
+`.scratch/<slug>.md`: URL, contagem de conceitos, transfers-vs-drops, guide ids, provas, e nota de rodada (r2, r3) na reimportação.
+
+**Portão:** ledger atualizado e scratch escrito.
+
+### 8. Handoff
+
+`pnpm design:export` + `pnpm design:check`, Frame aberto na seção, e parada para aprovação visual.
+
+**Pronto = checks verdes + seu ok no Frame.** Sem aprovação, não está pronto.
+
+## Reimportar o mesmo slug
+
+Sobrescreve `capture.json`, `source/`, analise e componente. Ledger recebe só a diferença. `.scratch/<slug>.md` é reescrito com a nota da rodada.
+
+## Ledger
+
+`docs/effects/EFFECTS.md`, uma linha por mecanismo, chave `mecanismo + guide` (nunca nome de componente). Conceito vira primitivo em `src/lib/effects/` só na segunda reutilização; antes disso, a implementação fica no Componente.

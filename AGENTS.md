@@ -30,6 +30,8 @@ Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`
 
 Components arrive as a reference example, then become project code.
 
+Run the `component-import` skill for an imported reference, and query the effects ledger (`docs/effects/EFFECTS.md`) before designing a new Component: compose from effects the project already knows.
+
 1. Put the reference under `components_examples/<name>/`, with the HTML and any image.
 2. Analyse before coding. Say what transfers and what does not. Watch for hardcoded colours, fixed radii, third-party fonts, cursor-only interactions, missing `prefers-reduced-motion`, and markup that breaks the page.
 3. Implement under `src/components/ui/`. Style with utilities in the markup, per `docs/adr/0002-utilitarios-em-vez-de-classes-de-componente.md`. Values that repeat become Design Tokens in `src/app/globals.css` and `tailwind.config.ts`.
