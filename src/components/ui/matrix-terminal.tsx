@@ -22,9 +22,9 @@ const FONT = "15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const LINE_H = 18;
 const PAD = 24;
 const FADE = "hsla(0,0%,0%,0.4)";
-const DIM = "hsla(120,100%,20%,1)";
 const BRIGHT = "hsla(120,100%,50%,1)";
-const GLOW = "hsla(120,100%,50%,0.5)";
+/** Bloom fósforo: o mesmo nos dois caminhos (cache e linha em digitação). */
+const GLOW = "hsla(120,100%,50%,0.65)";
 
 const DEFAULT_RELAY_CODE = String.raw`//BEGIN SCRIPT RELAY TO CODEPEN.IO...
 _s = db.querySelectorAll("script")[1].innerHTML.split("\n");
@@ -133,6 +133,10 @@ export function MatrixTerminal({
     const dctx = doc.getContext("2d");
     if (!dctx) return;
 
+    // O brilho do original vinha da acumulação `lighter` sobre o fade:
+    // uma linha DIM recoberta a cada frame convergia para verde cheio.
+    // O cache grava direto a cor convergida, então linha assentada e frame
+    // final têm o mesmo brilho do meio da animação, em vez de apagarem.
     const setupDoc = () => {
       doc.width = w;
       doc.height = PAD * 2 + lines.length * LINE_H;
@@ -141,7 +145,7 @@ export function MatrixTerminal({
       dctx.textBaseline = "top";
       dctx.shadowColor = GLOW;
       dctx.shadowBlur = 9;
-      dctx.fillStyle = DIM;
+      dctx.fillStyle = BRIGHT;
     };
 
     const commitLine = (i: number) => {
@@ -163,12 +167,17 @@ export function MatrixTerminal({
       ctx.translate(0, -state.offset);
       ctx.font = FONT;
       ctx.textBaseline = "top";
-      ctx.shadowColor = GLOW;
-      ctx.shadowBlur = 9;
-      ctx.fillStyle = DIM;
-      ctx.globalCompositeOperation = "lighter";
       const slice = lines[state.y].slice(0, state.x);
-      ctx.fillText(slice, PAD, PAD + state.y * LINE_H);
+      if (!final) {
+        // Linha em digitação: mesma cor e bloom do cache, para o texto não
+        // escurecer quando a linha é assentada nem no frame final.
+        ctx.shadowColor = GLOW;
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = BRIGHT;
+        ctx.fillText(slice, PAD, PAD + state.y * LINE_H);
+      }
+      // No frame final a linha já está no cache: desenhar de novo dobraria
+      // o brilho dela em relação às demais.
       ctx.shadowBlur = 0;
       ctx.fillStyle = BRIGHT;
       ctx.fillRect(PAD + ctx.measureText(slice).width, PAD + state.y * LINE_H + 2, 10, 14);
