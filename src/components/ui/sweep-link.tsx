@@ -32,7 +32,7 @@ export function SweepLink({
         aria-hidden
         className={cn(
           "absolute inset-0 -z-10 w-0 bg-[color:var(--stage-fg,currentColor)]",
-          "transition-[width] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          "transition-[width] duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
           "group-hover:w-full group-focus-visible:w-full motion-reduce:transition-none",
         )}
       />
