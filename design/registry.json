@@ -262,6 +262,46 @@
       "variantsFrom": []
     },
     {
+      "name": "MatrixTerminal",
+      "file": "src/components/ui/matrix-terminal.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": "MatrixTerminalProps",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "div"
+        }
+      ],
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "optional": true,
+          "description": "Lines typed by the relay. Defaults to the original pen's own script."
+        },
+        {
+          "name": "charsPerTick",
+          "type": "number",
+          "optional": true,
+          "description": "Chars revealed per frame. Reference uses 1."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the canvas figure."
+        }
+      ],
+      "defaults": {
+        "code": "DEFAULT_RELAY_CODE",
+        "charsPerTick": "1",
+        "label": "\"Terminal fosforescente digitando código sozinho\""
+      },
+      "variantsFrom": []
+    },
+    {
       "name": "VirtualCard",
       "file": "src/components/ui/virtual-card.tsx",
       "kind": "function",

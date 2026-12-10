@@ -1,0 +1,39 @@
+{
+ "name": "matrix-terminal",
+ "origin": "local file components_examples/matrix-terminal/raw/reference.html",
+ "elements": 4,
+ "tags": {
+  "script": 2,
+  "body": 1,
+  "canvas": 1
+ },
+ "top_classes": {},
+ "ids": [
+  "oldSkool"
+ ],
+ "inline_handlers": 0,
+ "text_chars": 2293,
+ "style_blocks": 0,
+ "css_chars": 0,
+ "linked_css": [],
+ "scripts": [],
+ "concepts": [
+  {
+   "concept": "physics-easing",
+   "guide": "physics-based-easing"
+  },
+  {
+   "concept": "canvas-2d",
+   "guide": "large-scene-rendering"
+  }
+ ],
+ "concept_count": 2,
+ "tokens": {
+  "colors": [],
+  "vars": [],
+  "radii": [],
+  "fonts": [],
+  "durations": []
+ },
+ "selectors_sample": []
+}
