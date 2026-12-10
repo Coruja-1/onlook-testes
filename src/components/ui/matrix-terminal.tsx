@@ -126,26 +126,39 @@ export function MatrixTerminal({
     let w = 0;
     let h = 0;
 
-    const resize = () => {
-      const rect = wrap.getBoundingClientRect();
-      w = Math.max(1, Math.floor(rect.width));
-      h = Math.max(1, Math.floor(rect.height));
-      canvas.width = w;
-      canvas.height = h;
-      paint(true);
+    // Cache offscreen: linhas concluídas vão para `doc` UMA vez (com glow).
+    // Por frame sai só fade + drawImage + linha atual — sem isso, 3 canvas
+    // redesenhando ~75 linhas com shadowBlur travam a thread principal.
+    const doc = document.createElement("canvas");
+    const dctx = doc.getContext("2d");
+    if (!dctx) return;
+
+    const setupDoc = () => {
+      doc.width = w;
+      doc.height = PAD * 2 + lines.length * LINE_H;
+      dctx.setTransform(1, 0, 0, 1, 0, 0);
+      dctx.font = FONT;
+      dctx.textBaseline = "top";
+      dctx.shadowColor = GLOW;
+      dctx.shadowBlur = 9;
+      dctx.fillStyle = DIM;
     };
 
-    const paint = (staticFrame = false) => {
+    const commitLine = (i: number) => {
+      dctx.fillText(lines[i] ?? "", PAD, PAD + i * LINE_H);
+    };
+
+    const frame = (final = false) => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalCompositeOperation = "source-over";
-      if (staticFrame) {
+      if (final) {
         ctx.fillStyle = "hsla(0,0%,0%,1)";
-        ctx.fillRect(0, 0, w, h);
       } else {
         // Rastro fósforo: fade parcial em vez de clear (como o original).
         ctx.fillStyle = FADE;
-        ctx.fillRect(0, 0, w, h);
       }
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(doc, 0, -state.offset);
       ctx.save();
       ctx.translate(0, -state.offset);
       ctx.font = FONT;
@@ -154,18 +167,24 @@ export function MatrixTerminal({
       ctx.shadowBlur = 9;
       ctx.fillStyle = DIM;
       ctx.globalCompositeOperation = "lighter";
-      const last = staticFrame ? lines.length - 1 : state.y;
-      for (let i = 0; i <= last; i += 1) {
-        const text = i === state.y && !staticFrame ? lines[i].slice(0, state.x) : lines[i];
-        ctx.fillText(text ?? "", PAD, PAD + i * LINE_H);
-      }
-      const cursorLine = staticFrame ? lines[lines.length - 1] : lines[state.y].slice(0, state.x);
-      const cursorX = PAD + ctx.measureText(cursorLine ?? "").width;
-      const cursorY = PAD + (staticFrame ? lines.length - 1 : state.y) * LINE_H + 2;
+      const slice = lines[state.y].slice(0, state.x);
+      ctx.fillText(slice, PAD, PAD + state.y * LINE_H);
       ctx.shadowBlur = 0;
       ctx.fillStyle = BRIGHT;
-      ctx.fillRect(cursorX, cursorY, 10, 14);
+      ctx.fillRect(PAD + ctx.measureText(slice).width, PAD + state.y * LINE_H + 2, 10, 14);
       ctx.restore();
+    };
+
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
+      w = Math.max(1, Math.floor(rect.width));
+      h = Math.max(1, Math.floor(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+      setupDoc();
+      const upto = state.settle >= 0 ? state.y : state.y - 1;
+      for (let i = 0; i <= upto; i += 1) commitLine(i);
+      frame(state.settle > 24 || reduceMotion);
     };
 
     const tick = () => {
@@ -174,21 +193,23 @@ export function MatrixTerminal({
       if (state.settle >= 0) {
         // Assentamento: o fade lava os fantasmas do rastro e o scroll
         // termina de convergir antes do frame final nítido.
-        paint();
+        frame();
         state.settle += 1;
         if (state.settle > 24) {
           state.y = lines.length - 1;
           state.x = (lines[state.y] ?? "").length;
+          commitLine(state.y);
           state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
-          paint(true);
+          frame(true);
           window.cancelAnimationFrame(state.raf);
           return;
         }
       } else {
-        paint();
+        frame();
         const line = lines[state.y] ?? "";
         state.x += charsPerTick;
         if (state.x >= line.length) {
+          commitLine(state.y);
           state.x = 0;
           state.y += 1;
           if (state.y >= lines.length) {
@@ -206,8 +227,11 @@ export function MatrixTerminal({
       resize();
       state.y = lines.length - 1;
       state.x = (lines[state.y] ?? "").length;
+      state.settle = 99;
+      setupDoc();
+      for (let i = 0; i < lines.length; i += 1) commitLine(i);
       state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
-      paint(true);
+      frame(true);
       return () => {};
     }
 
