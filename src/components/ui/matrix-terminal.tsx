@@ -122,7 +122,7 @@ export function MatrixTerminal({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const state = { x: 0, y: 0, offset: 0, raf: 0, visible: true, settle: -1 };
+    const state = { x: 0, y: 0, offset: 0, raf: 0, visible: true, done: false };
     let w = 0;
     let h = 0;
 
@@ -182,41 +182,37 @@ export function MatrixTerminal({
       canvas.width = w;
       canvas.height = h;
       setupDoc();
-      const upto = state.settle >= 0 ? state.y : state.y - 1;
+      const upto = state.done ? state.y : state.y - 1;
       for (let i = 0; i <= upto; i += 1) commitLine(i);
-      frame(state.settle > 24 || reduceMotion);
+      frame(state.done);
+    };
+
+    const finish = () => {
+      // Fim determinístico num único frame opaco: sem fantasmas mesmo se
+      // nenhum frame seguinte rodar. O offset já converge durante a
+      // digitação, então o snap é de poucos px, sem salto visível.
+      state.y = lines.length - 1;
+      state.x = (lines[state.y] ?? "").length;
+      commitLine(state.y);
+      state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
+      frame(true);
+      state.done = true;
+      window.cancelAnimationFrame(state.raf);
     };
 
     const tick = () => {
       state.raf = window.requestAnimationFrame(tick);
       if (!state.visible || document.hidden) return;
-      if (state.settle >= 0) {
-        // Assentamento: o fade lava os fantasmas do rastro e o scroll
-        // termina de convergir antes do frame final nítido.
-        frame();
-        state.settle += 1;
-        if (state.settle > 24) {
-          state.y = lines.length - 1;
-          state.x = (lines[state.y] ?? "").length;
-          commitLine(state.y);
-          state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
-          frame(true);
-          window.cancelAnimationFrame(state.raf);
+      frame();
+      const line = lines[state.y] ?? "";
+      state.x += charsPerTick;
+      if (state.x >= line.length) {
+        commitLine(state.y);
+        state.x = 0;
+        state.y += 1;
+        if (state.y >= lines.length) {
+          finish();
           return;
-        }
-      } else {
-        frame();
-        const line = lines[state.y] ?? "";
-        state.x += charsPerTick;
-        if (state.x >= line.length) {
-          commitLine(state.y);
-          state.x = 0;
-          state.y += 1;
-          if (state.y >= lines.length) {
-            state.y = lines.length - 1;
-            state.x = (lines[state.y] ?? "").length;
-            state.settle = 0;
-          }
         }
       }
       const target = Math.max(0, PAD + state.y * LINE_H - (h - 64));
@@ -227,7 +223,7 @@ export function MatrixTerminal({
       resize();
       state.y = lines.length - 1;
       state.x = (lines[state.y] ?? "").length;
-      state.settle = 99;
+      state.done = true;
       setupDoc();
       for (let i = 0; i < lines.length; i += 1) commitLine(i);
       state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
