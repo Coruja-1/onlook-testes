@@ -223,8 +223,34 @@ async function main() {
     { start: beamReducedStart, end: beamReducedEnd },
   );
 
-  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier }, sessionId);
+  const readDots = () =>
+    evaluate(`(() => {
+      const stage = document.querySelector("#dot-controls [data-theme]");
+      if (!stage) return null;
+      return [...stage.querySelectorAll('[role="slider"]')]
+        .map((slider) => slider.getAttribute("aria-valuenow"))
+        .join(",");
+    })()`);
 
+  await evaluate(
+    `document.getElementById("dot-controls")?.scrollIntoView({ block: "center" })`,
+  );
+  await sleep(300);
+  const dotsReducedStart = await readDots();
+  await sleep(700);
+  const dotsReducedEnd = await readDots();
+  check(
+    "dot sliders jump to targets under reduced motion",
+    dotsReducedStart === "68,45,2",
+    dotsReducedStart,
+  );
+  check(
+    "dot sliders stay put under reduced motion",
+    dotsReducedStart === dotsReducedEnd,
+    { start: dotsReducedStart, end: dotsReducedEnd },
+  );
+
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier }, sessionId);
   // 2. Normal motion: the shader animates again.
   const normal = await load(2, "running");
   check("normal motion restored", normal.reduced === false, normal);
@@ -241,6 +267,28 @@ async function main() {
     "beam slider moves under normal motion",
     beamNormalStart !== null && beamNormalStart !== beamNormalEnd,
     { start: beamNormalStart, end: beamNormalEnd },
+  );
+
+  await evaluate(
+    `document.getElementById("dot-controls")?.scrollIntoView({ block: "center" })`,
+  );
+  const dotsNormal = await waitFor(
+    () =>
+      evaluate(`(() => {
+        const stage = document.querySelector("#dot-controls [data-theme]");
+        if (!stage) return false;
+        const values = [...stage.querySelectorAll('[role="slider"]')]
+          .map((slider) => slider.getAttribute("aria-valuenow"))
+          .join(",");
+        return values === "68,45,2" ? values : false;
+      })()`).catch(() => false),
+    6000,
+    "the dot sliders to finish their intro",
+  ).catch(() => null);
+  check(
+    "dot sliders finish the staggered intro",
+    dotsNormal === "68,45,2",
+    dotsNormal,
   );
 
   // 3. A live change of the media feature must stop the loop.

@@ -271,7 +271,11 @@ def main() -> int:
     (out / "source" / "scripts.js").write_text(js_all[:MAX_SOURCE], encoding="utf-8")
 
     def emit(text: str) -> None:
-        print(text[: args.budget])
+        # Console do Windows não cobre emoji/tipografia da referência; troca
+        # por "?" em vez de estourar. O arquivo em disco continua UTF-8.
+        enc = sys.stdout.encoding or "utf-8"
+        safe = text.encode(enc, "replace").decode(enc, "replace")
+        print(safe[: args.budget])
 
     if args.slice == "summary":
         emit(summary)

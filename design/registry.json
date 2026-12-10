@@ -177,6 +177,117 @@
       }
     },
     {
+      "name": "DotGrid",
+      "file": "src/components/ui/dot-grid.tsx",
+      "kind": "function",
+      "client": false,
+      "description": "Dotted backdrop from the reference pen: a 30px SVG pattern of 1px dots.\nThe dot colour comes from `--dot-grid`, so the stage theme drives it.",
+      "typeText": "React.ComponentProps<\"svg\"> & {\n  /** Cell size in px. */\n  size?: number;\n  /** Dot offset inside the cell, matching the pen. */\n  inset?: number;\n  radius?: number;\n}",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "svg"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Cell size in px."
+        },
+        {
+          "name": "inset",
+          "type": "number",
+          "optional": true,
+          "description": "Dot offset inside the cell, matching the pen."
+        }
+      ],
+      "defaults": {
+        "size": "30",
+        "inset": "2",
+        "radius": "1"
+      },
+      "variantsFrom": []
+    },
+    {
+      "name": "DotSlider",
+      "file": "src/components/ui/dot-slider.tsx",
+      "kind": "function",
+      "client": true,
+      "description": null,
+      "typeText": "DotSliderProps",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "div"
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "optional": false,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": null
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": null
+        },
+        {
+          "name": "icon",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "Rows of '#' and '.'; cropped to the grid exactly like the reference."
+        },
+        {
+          "name": "format",
+          "type": "((value: number) => string)",
+          "optional": true,
+          "description": "Display text under the slider. Defaults to the raw value."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": null
+        }
+      ],
+      "defaults": {
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "disabled": "false"
+      },
+      "variantsFrom": []
+    },
+    {
       "name": "GlassButton",
       "file": "src/components/ui/glass-button.tsx",
       "kind": "function",
@@ -299,6 +410,23 @@
         "charsPerTick": "1",
         "label": "\"Terminal fosforescente digitando código sozinho\""
       },
+      "variantsFrom": []
+    },
+    {
+      "name": "SweepLink",
+      "file": "src/components/ui/sweep-link.tsx",
+      "kind": "function",
+      "client": false,
+      "description": "Link whose highlight sweeps in from the left and inverts against the text.\nFrom the reference pen: `a::after` grows to 100% width and the anchor blends\nwith `difference`, so the label reads as a cut-out.\n\nConcept: sweep-highlight -> motion (width transition) + visual-effects (blend).\nDifferent from the pen: keyboard focus runs the same sweep, and reduced motion\ndrops the transition.",
+      "typeText": "React.ComponentProps<\"a\">",
+      "inherits": [
+        {
+          "from": "React.ComponentProps",
+          "element": "a"
+        }
+      ],
+      "props": [],
+      "defaults": {},
       "variantsFrom": []
     },
     {

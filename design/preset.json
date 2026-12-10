@@ -102,6 +102,42 @@
       "tailwind": "colors.destructive.foreground"
     },
     {
+      "name": "dot-accent",
+      "cssVar": "--dot-accent",
+      "group": "effect",
+      "format": "other",
+      "light": "hsl(0 80% 55%)",
+      "dark": "hsl(0 80% 55%)",
+      "tailwind": null
+    },
+    {
+      "name": "dot-bg",
+      "cssVar": "--dot-bg",
+      "group": "effect",
+      "format": "other",
+      "light": "#222222",
+      "dark": "#333333",
+      "tailwind": null
+    },
+    {
+      "name": "dot-fg",
+      "cssVar": "--dot-fg",
+      "group": "effect",
+      "format": "other",
+      "light": "#ffffff",
+      "dark": "#ffffff",
+      "tailwind": null
+    },
+    {
+      "name": "dot-grid",
+      "cssVar": "--dot-grid",
+      "group": "effect",
+      "format": "other",
+      "light": "rgb(0 0 0 / 0.07)",
+      "dark": "rgb(255 255 255 / 0.15)",
+      "tailwind": null
+    },
+    {
       "name": "foreground",
       "cssVar": "--foreground",
       "group": "color",

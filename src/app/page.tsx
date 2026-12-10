@@ -1,4 +1,5 @@
 import { BeamStage } from "@/components/sections/beam-stage";
+import { DotControlsStage } from "@/components/sections/dot-controls-stage";
 import { Hero } from "@/components/sections/hero";
 import { MatrixStage } from "@/components/sections/matrix-stage";
 import { ShaderStage } from "@/components/sections/shader-stage";
@@ -11,6 +12,7 @@ export default function Home() {
       <Showcase />
       <BeamStage />
       <MatrixStage />
+      <DotControlsStage />
       <ShaderStage />
     </main>
   );

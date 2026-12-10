@@ -63,6 +63,12 @@
 
     --gb-top: 255 255 255 / 0.78;
     --gb-sheen: 255 255 255 / 0.2;
+
+    /* Dot-matrix stage (components/ui/dot-slider.tsx). */
+    --dot-bg: #222222;
+    --dot-fg: #ffffff;
+    --dot-grid: rgb(0 0 0 / 0.07);
+    --dot-accent: hsl(0 80% 55%);
   }
 
   @supports (background: linear-gradient(in oklab, white, black)) {
@@ -101,6 +107,11 @@
 
     --gb-top: 255 255 255 / 0.16;
     --gb-sheen: 255 255 255 / 0.1;
+
+    --dot-bg: #333333;
+    --dot-fg: #ffffff;
+    --dot-grid: rgb(255 255 255 / 0.15);
+    --dot-accent: hsl(0 80% 55%);
   }
 
   * {

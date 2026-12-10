@@ -1,0 +1,96 @@
+$ node scripts/check-motion.mjs
+{
+  "reduced motion seen from first script": {
+    "pass": true,
+    "detail": {
+      "status": "static",
+      "reduced": true,
+      "supportsContentVisibility": true,
+      "contentVisibility": "auto"
+    }
+  },
+  "shader static under reduced motion": {
+    "pass": true,
+    "detail": "static"
+  },
+  "beam slider frozen under reduced motion": {
+    "pass": true,
+    "detail": {
+      "start": "translate3d(0px, 0px, 0px)",
+      "end": "translate3d(0px, 0px, 0px)"
+    }
+  },
+  "dot sliders jump to targets under reduced motion": {
+    "pass": true,
+    "detail": "68,45,2"
+  },
+  "dot sliders stay put under reduced motion": {
+    "pass": true,
+    "detail": {
+      "start": "68,45,2",
+      "end": "68,45,2"
+    }
+  },
+  "normal motion restored": {
+    "pass": true,
+    "detail": {
+      "status": "running",
+      "reduced": false,
+      "supportsContentVisibility": true,
+      "contentVisibility": "auto"
+    }
+  },
+  "shader running under normal motion": {
+    "pass": true,
+    "detail": "running"
+  },
+  "beam slider moves under normal motion": {
+    "pass": true,
+    "detail": {
+      "start": "translate3d(0px, 0px, 0px)",
+      "end": "translate3d(-12.2555px, 0px, 0px)"
+    }
+  },
+  "dot sliders finish the staggered intro": {
+    "pass": true,
+    "detail": "68,45,2"
+  },
+  "live reduced-motion change stops the shader": {
+    "pass": true,
+    "detail": {
+      "samples": 3,
+      "status": "static"
+    }
+  },
+  "live change back resumes the shader": {
+    "pass": true,
+    "detail": "running"
+  },
+  "content-visibility applied": {
+    "pass": true,
+    "detail": "auto"
+  },
+  "shader running in view": {
+    "pass": true,
+    "detail": {
+      "status": "running",
+      "visible": true
+    }
+  },
+  "shader paused when content-visibility skips it": {
+    "pass": true,
+    "detail": {
+      "status": "static",
+      "visible": false,
+      "top": 5352,
+      "viewport": 485
+    }
+  },
+  "shader resumed after scrolling back": {
+    "pass": true,
+    "detail": {
+      "status": "running",
+      "visible": true
+    }
+  }
+}

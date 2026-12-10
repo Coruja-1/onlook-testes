@@ -1,0 +1,246 @@
+{
+ "name": "dot-controls",
+ "origin": "[javascript/canvas] ❍ Dot Controls – Interactive Grid-Based UI with Canvas <https://codepen.io/filipz/pen/YPPOKJN>",
+ "elements": 37,
+ "tags": {
+  "div": 18,
+  "p": 5,
+  "canvas": 3,
+  "a": 2,
+  "svg": 1,
+  "defs": 1,
+  "pattern": 1,
+  "circle": 1,
+  "rect": 1,
+  "main": 1,
+  "span": 1,
+  "audio": 1,
+  "source": 1
+ },
+ "top_classes": {
+  "control-container": 3,
+  "dot-control": 3,
+  "control-label": 3,
+  "control-value": 3,
+  "font-size-14": 1,
+  "grid": 1,
+  "title-container": 1,
+  "mode-display": 1,
+  "mode-indicator": 1,
+  "quote-container": 1,
+  "credits": 1
+ },
+ "ids": [
+  "dottedGrid",
+  "root",
+  "brightness-control",
+  "brightness-canvas",
+  "brightness-display",
+  "volume-control",
+  "volume-canvas",
+  "volume-display",
+  "font-size-control",
+  "font-size-canvas",
+  "font-size-display",
+  "mode-text",
+  "audio-player"
+ ],
+ "text_chars": 176,
+ "css_chars": 5055,
+ "js_chars": 16575,
+ "linked_css": [],
+ "script_srcs": [],
+ "behavior": {
+  "listeners": [
+   "DOMContentLoaded",
+   "click",
+   "mousedown",
+   "mousemove",
+   "mouseup",
+   "resize",
+   "touchend",
+   "touchmove",
+   "touchstart"
+  ],
+  "timers": [
+   "requestAnimationFrame",
+   "setTimeout"
+  ],
+  "observers": [],
+  "globals": [
+   "document.documentElement"
+  ],
+  "lifecycle": [
+   "DOMContentLoaded"
+  ],
+  "canvas": true,
+  "libs": [],
+  "inline_handlers": 0,
+  "script_bytes": 16575
+ },
+ "concepts": [
+  {
+   "id": "pointer-inertia",
+   "family": "pointer",
+   "guide": "physics-based-easing"
+  },
+  {
+   "id": "spring-easing",
+   "family": "motion",
+   "guide": "physics-based-easing"
+  },
+  {
+   "id": "transitions",
+   "family": "motion",
+   "guide": "motion"
+  },
+  {
+   "id": "canvas-2d",
+   "family": "canvas",
+   "guide": "large-scene-rendering"
+  },
+  {
+   "id": "blend-glow",
+   "family": "visual",
+   "guide": "visual-effects"
+  },
+  {
+   "id": "dark-mode",
+   "family": "theme",
+   "guide": "dark-mode"
+  },
+  {
+   "id": "cursor-only",
+   "family": "a11y",
+   "guide": "natural-interactions"
+  },
+  {
+   "id": "external-font",
+   "family": "type",
+   "guide": "typography"
+  },
+  {
+   "id": "fixed-px",
+   "family": "layout",
+   "guide": "responsive-design"
+  }
+ ],
+ "tokens": {
+  "colors": [
+   "#000000",
+   "#222",
+   "#333",
+   "#fff",
+   "#ffffff",
+   "hsl(0, 80%, 55%)",
+   "hsl(var(--hue)",
+   "rgba(0, 0, 0, 0.07)",
+   "rgba(255, 255, 255, 0.15)"
+  ],
+  "vars": [
+   [
+    "--accent",
+    "hsl(0, 80%, 55%)"
+   ],
+   [
+    "--bg",
+    "#000000"
+   ],
+   [
+    "--bg",
+    "hsl(var(--hue), var(--sat), 95%)"
+   ],
+   [
+    "--bg-pattern-color",
+    "rgba(0, 0, 0, 0.07)"
+   ],
+   [
+    "--bg-pattern-color",
+    "rgba(255, 255, 255, 0.15)"
+   ],
+   [
+    "--control-height",
+    "22em"
+   ],
+   [
+    "--control-width",
+    "10.5em"
+   ],
+   [
+    "--dot-bg-color",
+    "#222"
+   ],
+   [
+    "--dot-bg-color",
+    "#333"
+   ],
+   [
+    "--dot-fg-color",
+    "#fff"
+   ],
+   [
+    "--dot-fg-color",
+    "#ffffff"
+   ],
+   [
+    "--fg",
+    "#ffffff"
+   ],
+   [
+    "--fg",
+    "hsl(var(--hue), var(--sat), 15%)"
+   ],
+   [
+    "--hue",
+    "223"
+   ],
+   [
+    "--pixel-size",
+    "0.5em"
+   ],
+   [
+    "--sat",
+    "10%"
+   ],
+   [
+    "--transition-medium",
+    "0.3s ease"
+   ]
+  ],
+  "radii": [
+   "50%"
+  ],
+  "fonts": [
+   "\"TheGoodMonolith\", sans-serif"
+  ],
+  "durations": [
+   "0.3s",
+   "0.5s"
+  ]
+ },
+ "selectors": [
+  ".34",
+  ".3s",
+  ".56",
+  ".5em",
+  ".5s",
+  ".64",
+  ".control-container",
+  ".control-label",
+  ".control-value",
+  ".credits",
+  ".dot-control",
+  ".font-size-10",
+  ".font-size-12",
+  ".font-size-14",
+  ".font-size-16",
+  ".font-size-18",
+  ".font-size-20",
+  ".font-size-22",
+  ".grid",
+  ".mode-display",
+  ".mode-indicator",
+  ".quote-container",
+  ".title-container"
+ ]
+}
