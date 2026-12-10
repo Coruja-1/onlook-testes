@@ -55,3 +55,11 @@ Guias consultados (Modern Web Guidance): `large-scene-rendering`,
   atual, senão o build velho reprova por falta da seção.
 - Captura sem custo de contexto: `urllib` com headers de browser passou onde o fetch sem
   headers levava 403 — candidato a virar `capture_pen.py` na skill.
+- Frame do Onlook nesta máquina: `get_view` reporta `window_on_screen: false`; com a janela
+  fora da tela o renderer para de pintar e `capture_frame` devolve superfície velha (DOM
+  atualizado, pixels antigos). Staging feito num Frame próprio (`Dot controls`,
+  `http://localhost:3000/#dot-controls`); prova visual e de valores feita no browser
+  interno contra `:3000`, que serve o mesmo build.
+- Fallback sem rAF: a intro escalonada depende de `requestAnimationFrame`, que o Frame do
+  Onlook suspende. Um `setTimeout` no fim da janela da intro aplica os valores alvo, então
+  o stage nunca fica preso em 0 num ambiente sem compositor.
