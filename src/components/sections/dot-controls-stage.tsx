@@ -77,6 +77,15 @@ export function DotControlsStage({
     };
 
     timers.push(window.setTimeout(() => (raf = window.requestAnimationFrame(frame)), INTRO.delay));
+    // Fallback: um Frame sem compositor (Onlook parado, aba oculta) pode nunca
+    // entregar rAF. Sem isto a intro fica presa em 0 e o stage aparece vazio.
+    timers.push(
+      window.setTimeout(() => {
+        setBrightness(TARGETS.brightness);
+        setVolume(TARGETS.volume);
+        setTextIndex(TARGETS.text);
+      }, INTRO.delay + INTRO.duration + INTRO.stagger * 2 + 400),
+    );
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
       window.cancelAnimationFrame(raf);
