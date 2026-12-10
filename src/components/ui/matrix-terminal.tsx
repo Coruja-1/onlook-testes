@@ -122,7 +122,7 @@ export function MatrixTerminal({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const state = { x: 0, y: 0, offset: 0, raf: 0, visible: true };
+    const state = { x: 0, y: 0, offset: 0, raf: 0, visible: true, settle: -1 };
     let w = 0;
     let h = 0;
 
@@ -171,18 +171,31 @@ export function MatrixTerminal({
     const tick = () => {
       state.raf = window.requestAnimationFrame(tick);
       if (!state.visible || document.hidden) return;
-      paint();
-      const line = lines[state.y] ?? "";
-      state.x += charsPerTick;
-      if (state.x >= line.length) {
-        state.x = 0;
-        state.y += 1;
-        if (state.y >= lines.length) {
+      if (state.settle >= 0) {
+        // Assentamento: o fade lava os fantasmas do rastro e o scroll
+        // termina de convergir antes do frame final nítido.
+        paint();
+        state.settle += 1;
+        if (state.settle > 24) {
           state.y = lines.length - 1;
           state.x = (lines[state.y] ?? "").length;
-          paint();
+          state.offset = Math.max(0, PAD + state.y * LINE_H - (h - 64));
+          paint(true);
           window.cancelAnimationFrame(state.raf);
           return;
+        }
+      } else {
+        paint();
+        const line = lines[state.y] ?? "";
+        state.x += charsPerTick;
+        if (state.x >= line.length) {
+          state.x = 0;
+          state.y += 1;
+          if (state.y >= lines.length) {
+            state.y = lines.length - 1;
+            state.x = (lines[state.y] ?? "").length;
+            state.settle = 0;
+          }
         }
       }
       const target = Math.max(0, PAD + state.y * LINE_H - (h - 64));
